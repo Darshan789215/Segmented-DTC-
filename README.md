@@ -78,15 +78,17 @@ Requirements: Cadence Virtuoso IC6.1.x, Spectre (MMSIM), Assura, and the gpdk090
 
 ## Documents
 - [Project report](docs/DTC_Project_Report.pdf)
+- [One-page summary](docs/DTC_One_Page_Summary.pdf)
 - [Poster](docs/DTC_Poster.pdf)
 - [Presentation](docs/DTC_Presentation.pdf)
-- [Design decisions (interview notes)](docs/Design_Decisions.md)
+- [Design decisions (Q&A)](docs/Design_Decisions.md)
+- [Interactive delay explorer](web/DTC_Explorer.html) (download the file and open it in a browser)
 
-## Reference
-Base paper: Helal, Eissa and Galton, *IEEE Transactions on Circuits and Systems I: Regular Papers*, 2022.
+## Author
+**Darshan M**, B.E. Electronics & Communication Engineering, RV College of Engineering, Bengaluru
+GitHub: [Darshan789215](https://github.com/Darshan789215)
 
-## Authors
-Darshan M, Darshan Annaray Shiranal, Aman Soni. Department of ECE, RV College of Engineering, Bengaluru. Digital VLSI Design PBL, 2026.
+Developed as the Digital VLSI Design project-based learning (PBL) project, together with Aman Soni and Darshan Annaray Shiranal.
 
 ## License
-MIT. See [LICENSE](LICENSE). The gpdk090 PDK is not included and must be obtained from Cadence.
+Released under the MIT License (see [LICENSE](LICENSE)). The gpdk090 PDK is not included and is subject to Cadence's own license.
