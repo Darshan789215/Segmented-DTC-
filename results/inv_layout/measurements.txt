@@ -1,0 +1,15 @@
+Inverter INV: layout, DRC, LVS, parasitic extraction and post-layout simulation
+gpdk090, Assura 4.1, Spectre; NN corner, VDD 1.0 V, 27 C; testbench tb_INV (two inverters, 2 fF load)
+
+Layout size (bounding box)   : 1.30 um x 3.58 um
+DRC (Assura, drc.rul)        : 0 errors (6800 rules checked)
+LVS (Assura, extract/compare): Schematic and Layout Match
+Extraction (Assura RCX, R+C) : 10 parasitic capacitors, 13 parasitic resistors -> view av_extracted
+
+                        schematic    post-layout   change
+tpHL (ps)                 16.46        16.93       +0.47  (+2.9 %)
+tpLH (ps)                 17.80        18.48       +0.68  (+3.8 %)
+average delay (ps)        17.13        17.70       +0.57  (+3.3 %)
+avg supply power (uW)      1.519        1.581      +0.062 (+4.1 %)
+
+Post-layout run: both inverters of tb_INV use the av_extracted view (sim_inv_post.ocn).

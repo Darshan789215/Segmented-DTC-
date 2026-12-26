@@ -1,0 +1,8 @@
+;; sim_post.ocn -- delay banks with the extracted (post-layout) CUNIT and FUNIT views
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+for( n 0 15  printf("COARSE %d %.3f\n" n meas(n 0)))
+foreach( f list(0 1 2 3 4 8 16 31 32 48 63)  printf("FINE %d %.3f\n" f meas(0 f)))
+printf("CROSS 15 63 %.3f\n" meas(15 63))
+printf("SIM_DONE\n")
+exit()

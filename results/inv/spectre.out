@@ -1,0 +1,152 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 6019
+Memory  available: 2.8590 GB  physical: 4.1159 GB
+CPU Type: AMD Ryzen 7 7730U with Radeon Graphics         
+          Processor PhysicalID CoreID Frequency
+              0         0        0     1996.2
+              1         0        1     1996.2
+
+
+Simulating `input.scs' on cadence at 1:17:21 PM, Thur Nov 12, 2026 (process id: 6019).
+Current working directory: /home/buet/simulation/tb_INV/spectre/schematic/netlist.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        input.scs +escchars +log ../psf/spectre.out +inter=mpsc  \
+        +mpssession=spectre0_5890_1 -raw ../psf +lqtimeout 900 -maxw 5  \
+        -maxn 5
+spectre pid = 6019
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /home/buet/simulation/tb_INV/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 589.91 ms, elapsed = 527.191 ms.
+Time accumulated: CPU = 589.91 ms, elapsed = 527.191 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 44.992 ms, elapsed = 44.6248 ms.
+Time accumulated: CPU = 634.902 ms, elapsed = 572.121 ms.
+Peak resident memory used = 34.7 Mbytes.
+
+
+Time for EDB Visiting: CPU = 1 ms, elapsed = 1.53089 ms.
+Time accumulated: CPU = 635.902 ms, elapsed = 573.962 ms.
+Peak resident memory used = 35 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MP0: `Rds' = 16.5957 uOhm is less than 0.001. Set to 0.
+
+
+Circuit inventory:
+              nodes 4
+            bsim3v3 4     
+          capacitor 1     
+            vsource 2     
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): I0.MP0: `Rds' = 16.5957 uOhm is less than 0.001. Set to 0.
+
+
+Time for parsing: CPU = 5 ms, elapsed = 8.09407 ms.
+Time accumulated: CPU = 641.902 ms, elapsed = 582.499 ms.
+Peak resident memory used = 35.8 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0, spectre0_5890_1, ).
+
+***********************************************
+Transient Analysis `tran': time = (0 s -> 9 ns)
+***********************************************
+DC simulation time: CPU = 2 ms, elapsed = 1.03712 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 9 ns
+    step = 9 ps
+    maxstep = 90 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 100e-06
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = conservative
+    method = gear2only
+    lteratio = 10
+    relref = alllocal
+    cmin = 0 F
+    gmin = 1 pS
+
+    tran: time = 225 ps       (2.5 %), step = 90 ps           (1 %)
+    tran: time = 675 ps       (7.5 %), step = 90 ps           (1 %)
+    tran: time = 1.132 ns    (12.6 %), step = 13.71 ps     (152 m%)
+    tran: time = 1.651 ns    (18.3 %), step = 90 ps           (1 %)
+    tran: time = 2.101 ns    (23.3 %), step = 90 ps           (1 %)
+    tran: time = 2.551 ns    (28.3 %), step = 90 ps           (1 %)
+    tran: time = 2.966 ns      (33 %), step = 54.47 ps     (605 m%)
+    tran: time = 3.394 ns    (37.7 %), step = 90 ps           (1 %)
+    tran: time = 3.844 ns    (42.7 %), step = 90 ps           (1 %)
+    tran: time = 4.294 ns    (47.7 %), step = 90 ps           (1 %)
+    tran: time = 4.744 ns    (52.7 %), step = 90 ps           (1 %)
+    tran: time = 5.201 ns    (57.8 %), step = 44.19 ps     (491 m%)
+    tran: time = 5.639 ns    (62.7 %), step = 90 ps           (1 %)
+    tran: time = 6.089 ns    (67.7 %), step = 90 ps           (1 %)
+    tran: time = 6.539 ns    (72.7 %), step = 90 ps           (1 %)
+    tran: time = 7.02 ns       (78 %), step = 60.46 ps     (672 m%)
+    tran: time = 7.484 ns    (83.2 %), step = 90 ps           (1 %)
+    tran: time = 7.934 ns    (88.2 %), step = 90 ps           (1 %)
+    tran: time = 8.384 ns    (93.2 %), step = 90 ps           (1 %)
+    tran: time = 8.834 ns    (98.2 %), step = 90 ps           (1 %)
+Number of accepted tran steps =             353
+Initial condition solution time: CPU = 2 ms, elapsed = 1.18899 ms.
+Intrinsic tran analysis time:    CPU = 22.998 ms, elapsed = 34.982 ms.
+Total time required for tran analysis `tran': CPU = 27.996 ms, elapsed = 38.945 ms.
+Time accumulated: CPU = 671.897 ms, elapsed = 1.68379 s.
+Peak resident memory used = 37 Mbytes.
+
+finalTimeOP: writing operating point information to rawfile.
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+Spectre received SIGTERM.
+
+Error found by spectre.
+    ERROR (SPECTRE-25): 
+        Killed by user.

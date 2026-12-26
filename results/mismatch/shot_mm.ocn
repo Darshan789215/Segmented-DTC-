@@ -1,0 +1,76 @@
+xl = nil
+xl = append(xl list(0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0 11.0 12.0 13.0 14.0 15.0))
+xc = drCreateVec(quote(double) xl)
+yl = nil
+yl = append(yl list(0.0000 8.3223 11.0242 12.7990 10.7237 5.5997 2.6127 -5.1412 -7.3074 -10.5915 -3.7231 0.8479 -0.4147 -1.3578 -2.5682 0.0000))
+wo0 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 -1.3282 -8.1009 -5.0288 -4.9390 -5.5995 -5.1066 -2.8469 0.1422 0.0079 -4.3576 2.2310 2.4561 4.7064 1.4551 0.0000))
+wo1 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 0.7021 -2.9059 -8.1064 -13.5629 -11.6153 -12.8671 -15.6154 -16.0521 -13.9955 -13.2108 -11.8428 -7.5000 -6.6197 -4.2068 0.0000))
+wo2 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 -0.6969 -0.7767 -0.9404 -8.9852 -14.6853 -16.7579 -21.9572 -21.7758 -7.4130 -6.0689 -5.0671 -3.8158 -4.4032 -5.9366 0.0000))
+wo3 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 3.3324 4.1025 4.8873 5.5040 8.7122 8.0266 7.0869 3.7360 6.3974 4.9268 -3.0472 -3.2325 -2.5555 -3.1964 0.0000))
+wo4 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 -2.2317 -2.1416 -0.3893 1.2615 0.7604 0.4579 2.1150 -0.8747 -1.3643 2.9342 4.2910 4.1642 1.7196 4.2128 0.0000))
+wo5 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 2.6816 6.0665 2.1705 4.9822 0.4839 -5.4924 2.7852 3.2269 0.0552 -2.3284 -3.0719 -5.4966 -3.4651 -2.2596 0.0000))
+wo6 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 -4.3462 -4.1592 0.7690 6.0896 8.6543 5.9425 7.7007 7.4499 -0.8068 -0.7620 0.8673 -0.1929 -1.6013 -0.9285 0.0000))
+wo7 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.4529 0.0000))
+won = drCreateWaveform(xc drCreateVec(quote(double) yl))
+w = newWindow()
+plot(wo0 wo1 wo2 wo3 wo4 wo5 wo6 wo7 won ?expr list("DEM off INL (LSB) vs coarse code, chip 1" "DEM off INL (LSB) vs coarse code, chip 2" "DEM off INL (LSB) vs coarse code, chip 3" "DEM off INL (LSB) vs coarse code, chip 4" "DEM off INL (LSB) vs coarse code, chip 5" "DEM off INL (LSB) vs coarse code, chip 6" "DEM off INL (LSB) vs coarse code, chip 7" "DEM off INL (LSB) vs coarse code, chip 8" "DEM on, time-average error (LSB), mean of all chips"))
+
+hiResizeWindow(w list(0:0 1400:800))
+hiFlush()
+printf("SAVE inl_dem_off_vs_on %L\n" errset(awvSaveWindowImage(w "/home/buet/cds_work/claude/results/mismatch" "inl_dem_off_vs_on" nil) t))
+yl = nil
+yl = append(yl list(0.0000 2.9062 4.6486 4.5972 5.4099 6.1661 6.1250 6.9762 6.6619 5.9415 6.2144 5.3437 4.6388 3.6127 2.8394 0.0000))
+wa = drCreateWaveform(xc drCreateVec(quote(double) yl))
+yl = nil
+yl = append(yl list(0.0000 3.4078 4.7660 5.7088 6.2427 6.5016 6.6762 6.7767 6.7761 6.6729 6.5074 6.2530 5.7215 4.7784 3.4139 0.0000))
+wb = drCreateWaveform(xc drCreateVec(quote(double) yl))
+w = newWindow()
+plot(wa wb ?expr list("DEM off: |INL| (LSB) vs coarse code, mean of 30 chips" "DEM on: cycle-to-cycle rms error (LSB), mean of 30 chips"))
+
+hiResizeWindow(w list(0:0 1400:800))
+hiFlush()
+printf("SAVE error_vs_coarse_code %L\n" errset(awvSaveWindowImage(w "/home/buet/cds_work/claude/results/mismatch" "error_vs_coarse_code" nil) t))
+xl = nil
+xl = append(xl list(17.0 18.0 19.0 20.0 21.0 22.0 23.0 24.0 25.0 26.0 27.0 28.0 29.0 30.0 31.0 32.0 33.0 34.0 35.0))
+xc = drCreateVec(quote(double) xl)
+yl = nil
+yl = append(yl list(-43.767 -43.764 -43.764 -44.050 -7.827 14.880 26.629 7.926 19.488 -7.048 -22.657 -24.904 45.880 -36.178 36.572 -43.762 76.365 -42.949 15.579))
+w1 = drCreateWaveform(xc drCreateVec(quote(double) yl))
+xl = nil
+xl = append(xl list(21.0 22.0 23.0 24.0 25.0 26.0 27.0 28.0 29.0 30.0 31.0 32.0 33.0 34.0 35.0))
+xd = drCreateVec(quote(double) xl)
+yl = nil
+yl = append(yl list(-7.827 3.527 11.228 10.402 12.220 9.008 4.485 0.811 5.819 1.619 4.797 0.750 6.567 3.030 3.867))
+w2 = drCreateWaveform(xd drCreateVec(quote(double) yl))
+w = newWindow()
+plot(w1 w2 ?expr list("full DTC, code 448: error per cycle (ps) vs cycle; DEM off 17-20, on 21-35" "running average of the DEM-on error (ps)"))
+
+hiResizeWindow(w list(0:0 1400:800))
+hiFlush()
+printf("SAVE full_dtc_code448 %L\n" errset(awvSaveWindowImage(w "/home/buet/cds_work/claude/results/mismatch" "full_dtc_code448" nil) t))
+openResults("/home/buet/cds_work/claude/mm/psf_dtc")
+selectResult(quote(tran))
+w = newWindow()
+displayMode("strip")
+plot(v("ref") v("out") v("dem") v("p\\<3\\>") v("p\\<2\\>") v("p\\<1\\>") v("p\\<0\\>") ?expr list("ref" "out" "dem" "p<3>" "p<2>" "p<1>" "p<0>"))
+
+hiResizeWindow(w list(0:0 1400:800))
+hiFlush()
+printf("SAVE full_dtc_waveforms %L\n" errset(awvSaveWindowImage(w "/home/buet/cds_work/claude/results/mismatch" "full_dtc_waveforms" nil) t))
+exit()

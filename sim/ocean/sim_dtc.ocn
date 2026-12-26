@@ -1,0 +1,66 @@
+;; sim_dtc.ocn -- complete DTC, 40 reference cycles, measured delay vs the bank table (NN, 1.0 V, 27 C)
+simulator( 'spectre )
+design( "DTC_lib" "tb_DTC" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "1005n" ?errpreset "conservative" )
+temp( 27 )
+;; save only the signals that are checked or plotted (the VM disk is almost full)
+save( 'v "/ref" "/out" "/rn" "/dem" "/d<9>" "/d<8>" "/d<7>" "/d<6>" "/d<5>" "/d<4>" "/d<3>" "/d<2>"
+      "/d<1>" "/d<0>" "/p<3>" "/p<2>" "/p<1>" "/p<0>" )
+save( 'i "/V0/PLUS" )
+saveOption( 'save "selected" )
+run()
+selectResult( 'tran )
+;; delay table from the bank characterisation (results/bank/simulated_delays.txt), in ps
+tc = list(1544.350 2187.902 2827.662 3467.458 4107.262 4747.061 5386.827 6026.617 6666.386 7306.164 7945.961 8585.724 9225.528 9865.285 10505.108 11144.902)
+tf = list(1544.350 1554.538 1564.709 1574.866 1585.027 1595.173 1605.310 1615.435 1625.560 1635.683 1645.778 1655.888 1665.975 1676.055 1686.134 1696.217 1706.275 1716.344 1726.393 1736.440 1746.487 1756.524 1766.548 1776.582 1786.596 1796.620 1806.634 1816.643 1826.645 1836.640 1846.646 1856.624 1866.608 1876.596 1886.572 1896.557 1906.523 1916.483 1926.456 1936.413 1946.362 1956.312 1966.269 1976.213 1986.156 1996.094 2006.020 2015.960 2025.892 2035.824 2045.746 2055.656 2065.589 2075.487 2085.409 2095.318 2105.227 2115.126 2125.028 2134.930 2144.823 2154.720 2164.616 2174.504)
+procedure( bitAt(sig tt) if( value(v(sig) tt) > 0.5 1 0))
+procedure( busAt(name lo hi tt)
+  let( ((s 0))
+    for( i lo hi  s = s + bitAt(sprintf(nil "/%s<%d>" name i) tt) * expt(2 i - lo))
+    s))
+procedure( nCross(sig edge)
+  let( (r)
+    r = cross(v(sig) 0.5 0 edge)
+    cond( (null(r) 0) (listp(r) length(r)) (drIsWaveform(r) drVectorLength(drGetWaveformXVec(r))) (t 1))))
+NCYC = 40
+fmax = 0.0  wmin = 1.0  errs = nil  dems = nil  rows = nil
+for( k 0 NCYC-1
+  tr = 1.025n + k*25n
+  if( k == 0 then N = 0  Fv = 0
+    else N = busAt("d" 6 9 tr - 8n)  Fv = busAt("d" 0 5 tr - 8n))
+  dem = bitAt("/dem" tr - 8n)
+  ex  = nth(N tc) + nth(Fv tf) - nth(0 tf)
+  to  = cross(v("/out") 0.5 k+1 "rising")
+  tfl = cross(v("/out") 0.5 k+1 "falling")
+  got = (to - tr) * 1e12
+  errs = cons(got - ex errs)  dems = cons(dem dems)
+  rows = cons(list(k N*64+Fv N Fv dem busAt("p" 0 3 tr + 0.5n) ex got) rows)
+  when( tfl - (tr + 12.55n) > fmax  fmax = tfl - (tr + 12.55n))
+  when( tfl - to < wmin  wmin = tfl - to))
+errs = reverse(errs)  dems = reverse(dems)  rows = reverse(rows)
+;; the complete DTC has a slightly different fixed offset than the bank alone (extra load on OUT,
+;; real flip-flops driving the controls); remove the mean so only code-dependent error remains
+off = apply('plus errs) / NCYC
+eOn = 0.0  eOff = 0.0
+for( k 0 NCYC-1
+  r = nth(k rows)  er = nth(k errs) - off
+  when( nth(k dems) == 1 && abs(er) > eOn   eOn = abs(er))
+  when( nth(k dems) == 0 && abs(er) > eOff  eOff = abs(er))
+  printf("CYC %2d code=%4d coarse=%2d fine=%2d dem=%d ptr=%2d table=%9.2f measured=%9.2f err=%6.2f ps
+"
+         nth(0 r) nth(1 r) nth(2 r) nth(3 r) nth(4 r) nth(5 r) nth(6 r) nth(7 r) er))
+printf("DTCOFF fixed offset difference to bank table = %.2f ps
+" off)
+printf("DTC cycles=%d out_rising_edges=%d out_falling_edges=%d
+" NCYC nCross("/out" "rising") nCross("/out" "falling"))
+printf("DTCERR max_abs_err (offset removed) dem_on=%.2f ps dem_off=%.2f ps
+" eOn eOff)
+printf("DTCFALL max falling-edge delay=%.1f ps  min output pulse width=%.1f ps
+" fmax*1e12 wmin*1e12)
+printf("POWER avg supply = %.2f uW
+" -1e6 * average(clip(i("/V0/PLUS") 1n 1001n)))
+printf("SIM_DONE
+")
+exit()

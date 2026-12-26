@@ -1,0 +1,75 @@
+CBANK identical
+CUNIT identical
+DEL identical
+DFFR identical
+DTC_CORE identical
+DTC identical
+ENC identical
+FA identical
+FBANK identical
+FUNIT identical
+HA identical
+INV identical
+MCAP identical
+MUX2 identical
+NAND2 identical
+NOR2 identical
+PTR identical
+ROT15 identical
+SKN identical
+SKP identical
+tb_cells identical
+tb_CORE identical
+tb_DTC_const identical
+tb_DTC identical
+tb_ENC identical
+tb_INV identical
+TG identical
+THERM4 identical
+WINV identical
+XOR2 identical
+
+INV nets_wired=4 stubs=0 edges_by_name=0 check=(0 0)
+NAND2 nets_wired=6 stubs=0 edges_by_name=0 check=(0 0)
+NOR2 nets_wired=6 stubs=0 edges_by_name=0 check=(0 0)
+TG nets_wired=6 stubs=0 edges_by_name=0 check=(0 0)
+MUX2 nets_wired=7 stubs=12 edges_by_name=1 check=(0 0)
+DFFR nets_wired=11 stubs=22 edges_by_name=5 check=(0 0)
+WINV nets_wired=4 stubs=0 edges_by_name=0 check=(0 0)
+XOR2 nets_wired=6 stubs=10 edges_by_name=0 check=(0 0)
+HA nets_wired=5 stubs=8 edges_by_name=0 check=(0 0)
+FA nets_wired=8 stubs=12 edges_by_name=0 check=(0 0)
+THERM4 nets_wired=15 stubs=72 edges_by_name=9 check=(0 0)
+ROT15 nets_wired=64 stubs=137 edges_by_name=85 check=(0 0)
+PTR nets_wired=26 stubs=40 edges_by_name=6 check=(0 0)
+ENC MARKER Solder dot on cross over at ( 18.1250, -10.0625 ).
+ENC nets_wired=7 stubs=123 edges_by_name=0 check=(0 1)
+SKN nets_wired=4 stubs=0 edges_by_name=0 check=(0 0)
+SKP nets_wired=4 stubs=0 edges_by_name=0 check=(0 0)
+MCAP nets_wired=3 stubs=0 edges_by_name=0 check=(0 0)
+DEL nets_wired=3 stubs=10 edges_by_name=0 check=(0 0)
+CUNIT nets_wired=4 stubs=6 edges_by_name=0 check=(0 0)
+CBANK nets_wired=19 stubs=56 edges_by_name=0 check=(0 0)
+FUNIT nets_wired=3 stubs=5 edges_by_name=0 check=(0 0)
+FBANK MARKER Solder dot on cross over at ( 17.7500, -14.5000 ).
+FBANK nets_wired=12 stubs=141 edges_by_name=1 check=(0 1)
+DTC_CORE nets_wired=3 stubs=8 edges_by_name=0 check=(0 0)
+DTC nets_wired=7 stubs=18 edges_by_name=0 check=(0 0)
+tb_INV nets_wired=5 stubs=0 edges_by_name=1 check=(0 0)
+tb_cells MARKER Solder dot on cross over at ( -0.5000, 0.5000 ).
+tb_cells MARKER Solder dot on cross over at ( -0.2500, 0.6250 ).
+tb_cells nets_wired=12 stubs=0 edges_by_name=1 check=(0 2)
+tb_ENC MARKER Pin "SEL<14:0>" on instance "XE": floating output. ((15.7875 -0.275) (15.8375 -0.225))
+tb_ENC MARKER Pin "P<3:0>" on instance "XE": floating output. ((15.7875 -0.15) (15.8375 -0.1))
+tb_ENC MARKER Pin "F<5:0>" on instance "XE": floating output. ((15.7875 -0.025) (15.8375 0.025))
+tb_ENC MARKER Floating net "f<5:0>" at (15.9375, 0.0000).
+tb_ENC MARKER Floating net "sel<14:0>" at (15.9375, -0.2500).
+tb_ENC MARKER Floating net "p<3:0>" at (15.9375, -0.1250).
+tb_ENC nets_wired=5 stubs=14 edges_by_name=2 check=(0 6)
+tb_CORE nets_wired=4 stubs=23 edges_by_name=1 check=(0 0)
+tb_DTC MARKER Pin "P<3:0>" on instance "XDTC": floating output. ((15.6 -0.15) (15.65 -0.1))
+tb_DTC MARKER Floating net "p<3:0>" at (15.7500, -0.1250).
+tb_DTC nets_wired=6 stubs=12 edges_by_name=4 check=(0 2)
+tb_DTC_const MARKER Pin "P<3:0>" on instance "XDTC": floating output. ((23.35 -0.15) (23.4 -0.1))
+tb_DTC_const MARKER Floating net "p<3:0>" at (23.5000, -0.1250).
+tb_DTC_const nets_wired=6 stubs=12 edges_by_name=4 check=(0 2)

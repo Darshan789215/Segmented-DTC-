@@ -1,0 +1,52 @@
+;; sim_cells.ocn -- functional + delay check of NAND2, NOR2, MUX2, DFFR (NN, 1.0 V, 27 C)
+simulator( 'spectre )
+design( "DTC_lib" "tb_cells" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "20n" ?errpreset "conservative" )
+temp( 27 )
+run()
+selectResult( 'tran )
+
+weak = 0
+procedure( bitAt(sig tt)
+  let( (x) x = value(v(sig) tt)
+    when( x > 0.1 && x < 0.9  weak = weak + 1)
+    if( x > 0.5 1 0)))
+;; delay from nth in-edge to the first out-edge after it
+procedure( dly(in n inEdge out outEdge)
+  let( (t1 t2)
+    t1 = cross(v(in) 0.5 n inEdge)
+    t2 = cross(clip(v(out) t1 20n) 0.5 1 outEdge)
+    (t2 - t1) * 1e12))
+
+;; --- combinational truth check, sampled every 0.5 ns away from input edges ---
+eNand = 0  eNor = 0  eMux = 0  nS = 0
+for( k 2 39
+  tt = k*0.5n + 0.25n
+  a = bitAt("/a" tt)  b = bitAt("/b" tt)  s = bitAt("/s" tt)
+  when( bitAt("/y_nand" tt) != if(a == 1 && b == 1 0 1)  eNand = eNand + 1)
+  when( bitAt("/y_nor"  tt) != if(a == 1 || b == 1 0 1)  eNor  = eNor + 1)
+  when( bitAt("/y_mux"  tt) != if(s == 1 b a)            eMux  = eMux + 1)
+  nS = nS + 1)
+
+;; --- flip-flop: Q after each rising edge must equal D just before it; Q=0 in reset ---
+eDff = 0  nE = 0
+when( bitAt("/q" 2n) != 0  eDff = eDff + 1)
+for( k 1 9
+  te = (2*k + 1)*1n
+  when( bitAt("/q" te + 0.8n) != bitAt("/d" te - 0.1n)  eDff = eDff + 1)
+  when( bitAt("/q" te - 0.1n) != bitAt("/q" te - 0.9n)  eDff = eDff + 1) ; holds between edges
+  nE = nE + 1)
+
+printf("FUNC samples=%d nand_err=%d nor_err=%d mux_err=%d | dff_edges=%d dff_err=%d | weak_levels=%d\n"
+       nS eNand eNor eMux nE eDff weak)
+printf("DELAY NAND2 tpHL=%.1f tpLH=%.1f ps\n" dly("/a" 1 "rising" "/y_nand" "falling") dly("/a" 1 "falling" "/y_nand" "rising"))
+printf("DELAY NOR2  tpHL=%.1f tpLH=%.1f ps\n" dly("/a" 2 "rising" "/y_nor" "falling") dly("/a" 2 "falling" "/y_nor" "rising"))
+printf("DELAY MUX2  D0->Y rise=%.1f fall=%.1f ps  S->Y=%.1f ps\n"
+       dly("/a" 3 "rising" "/y_mux" "rising") dly("/a" 3 "falling" "/y_mux" "falling")
+       dly("/s" 1 "falling" "/y_mux" "either"))
+printf("DELAY DFFR  clk->Q rise=%.1f fall=%.1f ps  RN->Q n/a\n"
+       dly("/clk" 2 "rising" "/q" "rising") dly("/clk" 3 "rising" "/q" "falling"))
+printf("SIM_DONE\n")
+exit()

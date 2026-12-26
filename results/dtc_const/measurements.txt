@@ -1,0 +1,22 @@
+Complete DTC with constant code (tb_DTC_const) -- gpdk090 NN, VDD 1.0 V, 27 C, 5 fF load, DEM on
+Reference period 25 ns. Code 0 for cycles 0-5, 512 for 6-11, 1023 for 12-17.
+period = time between this output rising edge and the previous one; width = output pulse width
+
+CYC  0 code=   0 ptr= 0 delay=  1553.15 ps  period=   -    ns  width=12215.5 ps
+CYC  1 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0010 ns  width=12214.5 ps
+CYC  2 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  3 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  4 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  5 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  6 code= 512 ptr= 8 delay=  6677.30 ps  period=30.1232 ns  width= 7779.0 ps
+CYC  7 code= 512 ptr= 1 delay=  6681.25 ps  period=25.0039 ns  width= 7775.4 ps
+CYC  8 code= 512 ptr= 9 delay=  6677.45 ps  period=24.9962 ns  width= 7779.2 ps
+CYC  9 code= 512 ptr= 2 delay=  6681.28 ps  period=25.0038 ns  width= 7775.3 ps
+CYC 10 code= 512 ptr=10 delay=  6677.36 ps  period=24.9961 ns  width= 7779.3 ps
+CYC 11 code= 512 ptr= 3 delay=  6680.60 ps  period=25.0032 ns  width= 7776.0 ps
+CYC 12 code=1023 ptr= 3 delay= 11787.47 ps  period=30.1069 ns  width= 3334.1 ps
+CYC 13 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 14 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 15 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 16 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 17 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps

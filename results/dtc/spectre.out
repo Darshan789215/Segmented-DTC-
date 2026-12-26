@@ -1,0 +1,258 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 7255
+Memory  available: 2.9989 GB  physical: 4.1159 GB
+CPU Type: AMD Ryzen 7 7730U with Radeon Graphics         
+          Processor PhysicalID CoreID Frequency
+              0         0        0     1996.2
+              1         0        1     1996.2
+
+
+Simulating `input.scs' on cadence at 8:11:55 PM, Thur Nov 12, 2026 (process id: 7255).
+Current working directory: /home/buet/simulation/tb_DTC/spectre/schematic/netlist.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        input.scs +escchars +log ../psf/spectre.out +inter=mpsc  \
+        +mpssession=spectre0_7126_1 -raw ../psf +lqtimeout 900 -maxw 5  \
+        -maxn 5
+spectre pid = 7255
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /home/buet/simulation/tb_DTC/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 374.942 ms, elapsed = 358.533 ms.
+Time accumulated: CPU = 374.942 ms, elapsed = 358.533 ms.
+Peak resident memory used = 32.3 Mbytes.
+
+
+Time for Elaboration: CPU = 174.974 ms, elapsed = 174.778 ms.
+Time accumulated: CPU = 549.916 ms, elapsed = 533.501 ms.
+Peak resident memory used = 38.7 Mbytes.
+
+
+Time for EDB Visiting: CPU = 54.992 ms, elapsed = 56.0801 ms.
+Time accumulated: CPU = 605.907 ms, elapsed = 589.941 ms.
+Peak resident memory used = 44 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): XDTC.XE.XT.G1.MP0: `Rds' = 16.5957 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XDTC.XD.XC.UDA.X0.I1.MP0: `Rds' = 33.913 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XDTC.XD.XC.UDA.X0.C0.MP0: `Rds' = 23.8751 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XDTC.XE.XT.G0.MP0: `Rds' = 8.21053 uOhm is less than 0.001. Set to 0.
+
+
+Circuit inventory:
+              nodes 872
+            bsim3v3 2107  
+          capacitor 1     
+            vsource 14    
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): XDTC.XE.XT.G1.MP0: `Rds' = 16.5957 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+Notice from spectre.
+    3 warnings suppressed.
+
+
+Time for parsing: CPU = 66.99 ms, elapsed = 69.1891 ms.
+Time accumulated: CPU = 673.897 ms, elapsed = 659.441 ms.
+Peak resident memory used = 47.3 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0, spectre0_7126_1, ).
+
+***************************************************
+Transient Analysis `tran': time = (0 s -> 1.005 us)
+***************************************************
+DC simulation time: CPU = 337.947 ms, elapsed = 337.811 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 1.005 us
+    step = 1.005 ns
+    maxstep = 10.05 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 100e-06
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = conservative
+    method = gear2only
+    lteratio = 10
+    relref = alllocal
+    cmin = 0 F
+    gmin = 1 pS
+
+    tran: time = 1.769 ns    (176 m%), step = 2.003 ps     (199 u%)
+    tran: time = 6.188 ns    (616 m%), step = 630.3 fs    (62.7 u%)
+    tran: time = 14.16 ns    (1.41 %), step = 2.329 ps     (232 u%)
+    tran: time = 26 ns       (2.59 %), step = 2.159 ns     (215 m%)
+    tran: time = 33.16 ns     (3.3 %), step = 5.242 ps     (522 u%)
+    tran: time = 39.53 ns    (3.93 %), step = 3.313 ps     (330 u%)
+    tran: time = 41.58 ns    (4.14 %), step = 495.2 fs    (49.3 u%)
+    tran: time = 56.18 ns    (5.59 %), step = 789.5 fs    (78.6 u%)
+    tran: time = 63.75 ns    (6.34 %), step = 3.532 ps     (351 u%)
+    tran: time = 65.84 ns    (6.55 %), step = 1.205 ps     (120 u%)
+    tran: time = 76 ns       (7.56 %), step = 1.365 ns     (136 m%)
+    tran: time = 81.66 ns    (8.13 %), step = 10.22 ps    (1.02 m%)
+    tran: time = 88.87 ns    (8.84 %), step = 5.019 ps     (499 u%)
+    tran: time = 91.24 ns    (9.08 %), step = 1.127 ps     (112 u%)
+    tran: time = 105.2 ns    (10.5 %), step = 18.43 ps    (1.83 m%)
+    tran: time = 109 ns      (10.8 %), step = 41.08 ps    (4.09 m%)
+    tran: time = 115 ns      (11.4 %), step = 2.808 ps     (279 u%)
+    tran: time = 126 ns      (12.5 %), step = 1.005 ns     (100 m%)
+    tran: time = 130.6 ns      (13 %), step = 40.92 ps    (4.07 m%)
+    tran: time = 139.7 ns    (13.9 %), step = 3.187 ps     (317 u%)
+    tran: time = 151.7 ns    (15.1 %), step = 3.973 ps     (395 u%)
+    tran: time = 156.4 ns    (15.6 %), step = 1.662 ps     (165 u%)
+    tran: time = 165.5 ns    (16.5 %), step = 1.973 ps     (196 u%)
+    tran: time = 176 ns      (17.5 %), step = 1.124 ns     (112 m%)
+    tran: time = 181.3 ns      (18 %), step = 2.207 ps     (220 u%)
+    tran: time = 189.7 ns    (18.9 %), step = 2.904 ps     (289 u%)
+    tran: time = 201.6 ns    (20.1 %), step = 33.56 ps    (3.34 m%)
+    tran: time = 207.6 ns    (20.7 %), step = 11.32 ps    (1.13 m%)
+    tran: time = 214.2 ns    (21.3 %), step = 5.187 ps     (516 u%)
+    tran: time = 216.4 ns    (21.5 %), step = 1.107 ps     (110 u%)
+    tran: time = 226.1 ns    (22.5 %), step = 2.688 ps     (267 u%)
+    tran: time = 232.1 ns    (23.1 %), step = 4.74 ps      (472 u%)
+    tran: time = 239.7 ns    (23.9 %), step = 2.458 ps     (245 u%)
+    tran: time = 251.1 ns      (25 %), step = 2.354 ps     (234 u%)
+    tran: time = 257.6 ns    (25.6 %), step = 2.921 ps     (291 u%)
+    tran: time = 264.6 ns    (26.3 %), step = 3.553 ps     (354 u%)
+    tran: time = 276.4 ns    (27.5 %), step = 26.27 ps    (2.61 m%)
+    tran: time = 283.1 ns    (28.2 %), step = 11.13 ps    (1.11 m%)
+    tran: time = 289 ns      (28.8 %), step = 5.149 ps     (512 u%)
+    tran: time = 291.4 ns      (29 %), step = 1.052 ps     (105 u%)
+    tran: time = 304.6 ns    (30.3 %), step = 1.101 ps     (110 u%)
+    tran: time = 314.1 ns    (31.3 %), step = 2.676 ps     (266 u%)
+    tran: time = 326.7 ns    (32.5 %), step = 29.72 ps    (2.96 m%)
+    tran: time = 332.6 ns    (33.1 %), step = 6.816 ps     (678 u%)
+    tran: time = 340.2 ns    (33.8 %), step = 2.587 ps     (257 u%)
+    tran: time = 353 ns      (35.1 %), step = 2.592 ps     (258 u%)
+    tran: time = 363.6 ns    (36.2 %), step = 1.997 ps     (199 u%)
+    tran: time = 365.5 ns    (36.4 %), step = 2.052 ps     (204 u%)
+    tran: time = 376.9 ns    (37.5 %), step = 2.351 ps     (234 u%)
+    tran: time = 382.2 ns      (38 %), step = 14.38 ps    (1.43 m%)
+    tran: time = 389.7 ns    (38.8 %), step = 3.671 ps     (365 u%)
+    tran: time = 401.4 ns    (39.9 %), step = 23.4 ps     (2.33 m%)
+    tran: time = 409.7 ns    (40.8 %), step = 22.44 ps    (2.23 m%)
+    tran: time = 414.9 ns    (41.3 %), step = 1.924 ps     (191 u%)
+    tran: time = 427.1 ns    (42.5 %), step = 30.43 ps    (3.03 m%)
+    tran: time = 435.1 ns    (43.3 %), step = 18.02 ps    (1.79 m%)
+    tran: time = 439.7 ns    (43.8 %), step = 2.453 ps     (244 u%)
+    tran: time = 441.8 ns      (44 %), step = 1.478 ps     (147 u%)
+    tran: time = 456.5 ns    (45.4 %), step = 1.643 ps     (163 u%)
+    tran: time = 464.2 ns    (46.2 %), step = 5.336 ps     (531 u%)
+    tran: time = 466.4 ns    (46.4 %), step = 2.791 ps     (278 u%)
+    tran: time = 477.4 ns    (47.5 %), step = 27.78 ps    (2.76 m%)
+    tran: time = 489.2 ns    (48.7 %), step = 1.674 ps     (167 u%)
+    tran: time = 501.4 ns    (49.9 %), step = 26.27 ps    (2.61 m%)
+    tran: time = 506 ns      (50.4 %), step = 1.065 ps     (106 u%)
+    tran: time = 515 ns      (51.2 %), step = 2.967 ps     (295 u%)
+    tran: time = 527.6 ns    (52.5 %), step = 15 ps       (1.49 m%)
+    tran: time = 538.6 ns    (53.6 %), step = 781.3 fs    (77.7 u%)
+    tran: time = 540.8 ns    (53.8 %), step = 13.16 ps    (1.31 m%)
+    tran: time = 558 ns      (55.5 %), step = 11.76 ps    (1.17 m%)
+    tran: time = 564.6 ns    (56.2 %), step = 2.567 ps     (255 u%)
+    tran: time = 577.9 ns    (57.5 %), step = 35.23 ps    (3.51 m%)
+    tran: time = 585.2 ns    (58.2 %), step = 8.375 ps     (833 u%)
+    tran: time = 589.8 ns    (58.7 %), step = 3.671 ps     (365 u%)
+    tran: time = 602.7 ns      (60 %), step = 23.27 ps    (2.32 m%)
+    tran: time = 607.9 ns    (60.5 %), step = 1.934 ps     (192 u%)
+    tran: time = 615.5 ns    (61.2 %), step = 2.498 ps     (249 u%)
+    tran: time = 628.1 ns    (62.5 %), step = 13.56 ps    (1.35 m%)
+    tran: time = 634.1 ns    (63.1 %), step = 1.666 ps     (166 u%)
+    tran: time = 640.2 ns    (63.7 %), step = 6.269 ps     (624 u%)
+    tran: time = 654 ns      (65.1 %), step = 4.497 ps     (447 u%)
+    tran: time = 663.7 ns      (66 %), step = 2.228 ps     (222 u%)
+    tran: time = 665.8 ns    (66.2 %), step = 2.071 ps     (206 u%)
+    tran: time = 678.4 ns    (67.5 %), step = 23.38 ps    (2.33 m%)
+    tran: time = 688.9 ns    (68.6 %), step = 4.04 ps      (402 u%)
+    tran: time = 701 ns      (69.8 %), step = 3.83 ps      (381 u%)
+    tran: time = 706.3 ns    (70.3 %), step = 1.077 ps     (107 u%)
+    tran: time = 715.2 ns    (71.2 %), step = 1.803 ps     (179 u%)
+    tran: time = 728.6 ns    (72.5 %), step = 30.24 ps    (3.01 m%)
+    tran: time = 734.9 ns    (73.1 %), step = 14.7 ps     (1.46 m%)
+    tran: time = 740.6 ns    (73.7 %), step = 1.801 ps     (179 u%)
+    tran: time = 756.1 ns    (75.2 %), step = 1.805 ps     (180 u%)
+    tran: time = 764 ns        (76 %), step = 1.995 ps     (199 u%)
+    tran: time = 777.1 ns    (77.3 %), step = 39 ps       (3.88 m%)
+    tran: time = 778.9 ns    (77.5 %), step = 7.895 ps     (786 u%)
+    tran: time = 786.5 ns    (78.3 %), step = 13.07 ps     (1.3 m%)
+    tran: time = 790.2 ns    (78.6 %), step = 5.151 ps     (513 u%)
+    tran: time = 803.9 ns      (80 %), step = 4.257 ps     (424 u%)
+    tran: time = 811 ns      (80.7 %), step = 881.4 fs    (87.7 u%)
+    tran: time = 815.3 ns    (81.1 %), step = 2.378 ps     (237 u%)
+    tran: time = 829.1 ns    (82.5 %), step = 34.08 ps    (3.39 m%)
+    tran: time = 839 ns      (83.5 %), step = 1.879 ps     (187 u%)
+    tran: time = 851 ns      (84.7 %), step = 2.214 ps     (220 u%)
+    tran: time = 856.2 ns    (85.2 %), step = 2.622 ps     (261 u%)
+    tran: time = 865.4 ns    (86.1 %), step = 1.305 ps     (130 u%)
+    tran: time = 879.4 ns    (87.5 %), step = 29.64 ps    (2.95 m%)
+    tran: time = 889.4 ns    (88.5 %), step = 2.743 ps     (273 u%)
+    tran: time = 903.4 ns    (89.9 %), step = 30.68 ps    (3.05 m%)
+    tran: time = 910 ns      (90.6 %), step = 23.51 ps    (2.34 m%)
+    tran: time = 915.4 ns    (91.1 %), step = 2.793 ps     (278 u%)
+    tran: time = 929.6 ns    (92.5 %), step = 5.206 ps     (518 u%)
+    tran: time = 937.5 ns    (93.3 %), step = 7.559 ps     (752 u%)
+    tran: time = 940.7 ns    (93.6 %), step = 2.359 ps     (235 u%)
+    tran: time = 956.1 ns    (95.1 %), step = 1.238 ps     (123 u%)
+    tran: time = 961.9 ns    (95.7 %), step = 1.901 ps     (189 u%)
+    tran: time = 965.6 ns    (96.1 %), step = 5.151 ps     (513 u%)
+    tran: time = 979.9 ns    (97.5 %), step = 37.82 ps    (3.76 m%)
+    tran: time = 984 ns      (97.9 %), step = 1.853 ps     (184 u%)
+    tran: time = 990.7 ns    (98.6 %), step = 1.756 ps     (175 u%)
+    tran: time = 1.004 us    (99.9 %), step = 1.616 ps     (161 u%)
+Number of accepted tran steps =             86508
+Initial condition solution time: CPU = 337.947 ms, elapsed = 337.876 ms.
+Intrinsic tran analysis time:    CPU = 1.1371 ks, elapsed = 1.13792 ks.
+Total time required for tran analysis `tran': CPU = 1.13747 ks (18m  57.5s), elapsed = 1.13829 ks (18m  58.3s).
+Time accumulated: CPU = 1.13815 ks (18m  58.1s), elapsed = 1.13999 ks (18m  60.0s).
+Peak resident memory used = 53.7 Mbytes.
+
+finalTimeOP: writing operating point information to rawfile.
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+Spectre received SIGTERM.
+
+Error found by spectre.
+    ERROR (SPECTRE-25): 
+        Killed by user.

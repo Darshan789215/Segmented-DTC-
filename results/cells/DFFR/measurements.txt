@@ -1,0 +1,3 @@
+Conditions: gpdk090 NN, VDD 1.0 V, 27 C, 2 fF load, tb_cells transient 20 ns
+DELAY DFFR  clk->Q rise=87.8 fall=73.6 ps  RN->Q n/a
+Function check: 9 clock edges + reset, 0 errors

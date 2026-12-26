@@ -1,0 +1,15 @@
+Delay banks DTC_CORE (tb_CORE) -- gpdk090 NN, VDD 1.0 V, 27 C, 5 fF load, nominal devices (no mismatch)
+Sizes: coarse load capacitor width WCC = 336.7 nm, fine unit varactor width WF = 164.5 nm
+Simulated: all 16 coarse settings (fine = 0) and all 64 fine codes (coarse = 0), plus 5 mixed codes.
+
+Delay at code 0 (offset)        : 1544.3 ps
+Delay at code 1023              : 11775.1 ps
+Average step (LSB)              : 10.0007 ps
+Coarse unit cell, cells 1..14   : 639.76 to 639.82 ps
+Coarse unit cell, cell 0        : 643.55 ps
+Fine step                       : 9.89 to 10.19 ps, average 10.0024 ps
+DNL (endpoint)                  : -0.040 / +0.340 LSB
+INL (endpoint)                  : -0.011 / +0.578 LSB
+Non-monotonic steps             : 0
+Mixed-code check (5 codes)      : simulated delay within 0.04 ps of coarse + fine sum
+Falling-edge delay (reset)      : 1221.8 ps at code 0 (bank alone); see results/dtc for the full DTC

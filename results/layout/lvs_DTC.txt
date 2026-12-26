@@ -1,0 +1,9 @@
+Schematic                      | Layout                      | Status
+-------------------------------------------------------------------------------
+FBANK schematic DTC_lib        | FBANK layout DTC_lib        | matched      
+CUNIT schematic DTC_lib        | CUNIT layout DTC_lib        | matched      
+CBANK schematic DTC_lib        | CBANK layout DTC_lib        | matched      
+DTC_CORE schematic DTC_lib     | DTC_CORE layout DTC_lib     | matched      
+DTC schematic DTC_lib          | DTC layout DTC_lib          | matched      
+
+Schematic and Layout Match

@@ -1,0 +1,6 @@
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+createNetlist(?recreateAll t ?display nil)
+d0 = meas(0 0)  d15 = meas(15 0)  f63 = meas(0 63)
+printf("Q d0=%.3f d15=%.3f unit=%.3f f63=%.3f lsb=%.4f ratio=%.4f\n" d0 d15 (d15-d0)/15 f63 (f63-d0)/63 (d15-d0)/15/((f63-d0)/63))
+exit()

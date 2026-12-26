@@ -1,0 +1,20 @@
+avParameters(
+  ?inputLayout ( "df2" "DTC_lib" )
+  ?cellName "INV"
+  ?viewName "layout"
+  ?rulesFile "/home/buet/cadence/gpdk090_v4.6/assura/extract.rul"
+  ?runName "INV"
+  ?workingDirectory "/home/buet/cds_work/claude/assura/INV_lvs"
+  ?overwrite t
+  ?avrpt t
+  ?technology "gpdk090"
+  ?techLib "/home/buet/cadence/gpdk090_v4.6/assura_tech.lib"
+)
+load( "/home/buet/cadence/gpdk090_v4.6/assura/compare.rul" )
+load( "/home/buet/cadence/gpdk090_v4.6/assura/LVSinclude.rsf" )
+avCompareRules(
+  schematic(
+   netlist( dfII "/home/buet/cds_work/claude/assura/INV.vlr" )
+  )
+)
+avLVS()

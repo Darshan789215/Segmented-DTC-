@@ -1,0 +1,10 @@
+Encoder ENC (tb_ENC) -- gpdk090 NN, VDD 1.0 V, 27 C, outputs unloaded, 40 MHz code update
+1576 transistors. 60 code updates: DEM on for the first 40, off for the last 20.
+
+ENC cycles=60 (dem_on=40 dem_off=20) sel_err=0 fine_err=0 ptr_err=0 weak_levels=0
+GLITCHCHK lines_with_extra_crossings=0 total_intended_transitions=411
+CODES_SEEN (coarse code:times) 0:2 1:0 2:4 3:5 4:4 5:3 6:3 7:4 8:2 9:4 10:4 11:3 12:2 13:3 14:9 15:8
+USE_DEM_ON  (times each unit cell 0..14 was selected) 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24
+USE_DEM_OFF (times each unit cell 0..14 was selected) 19 19 18 16 14 14 13 11 11 10 8 7 7 5 2
+CLK->SEL delay over 90 output edges: min 68.3 ps, max 82.3 ps (spread 14.0 ps)
+Average supply power: 39.69 uW

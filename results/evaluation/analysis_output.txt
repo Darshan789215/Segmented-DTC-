@@ -1,0 +1,33 @@
+cycles 40 mean offset vs bank table 6.49 ps
+code 0 offset (bank) 1544.35 ps, bank LSB 10.0007 ps, range 10230.71 ps
+DEM off  n=19  err vs ideal 10 ps line: min -1.34 max 4.93 rms 3.47 ps | vs bank table (offset removed) max |2.87| ps
+DEM on   n=21  err vs ideal 10 ps line: min -1.07 max 7.79 rms 4.24 ps | vs bank table (offset removed) max |5.59| ps
+all      n=40  err vs ideal 10 ps line: min -1.34 max 7.79 rms 3.89 ps | vs bank table (offset removed) max |5.59| ps
+cycle 0 (code 0, start-up): measured 1550.58 ps; bank table 1544.35 + offset 6.49 = 1550.84
+sorted by code: non-monotonic pairs [] | smallest code gap 2 | local slope range 9.76 to 10.58 ps/code
+slope of closest pairs (gap <= 8 codes): [('8 codes', '9.94'), ('6 codes', '9.89'), ('7 codes', '10.58'), ('2 codes', '9.89'), ('6 codes', '9.86'), ('4 codes', '9.95'), ('4 codes', '9.97'), ('4 codes', '9.89')]
+bank LSB endpoint 10.0007 ps, best-fit slope 9.9979 ps/code
+DNL -0.040 / 0.340 LSB; INL endpoint -0.011 / 0.578; INL best-fit -0.451 / 0.153; non-monotonic steps 0
+mixed-code additivity (measured - (coarse+fine sum)): ['15/63 -0.04 ps', '7/32 -0.03 ps', '8/31 -0.02 ps', '3/45 0.03 ps', '12/10 0.03 ps']
+coarse unit cells (ps): 643.55 639.76 639.80 639.80 639.80 639.77 639.79 639.77 639.78 639.80 639.76 639.80 639.76 639.82 639.79
+fine step range 9.888..10.188 ps
+--- constant-code test (6 cycles per code)
+CYC  0 code=   0 ptr= 0 delay=  1553.15 ps  period=   -    ns  width=12215.5 ps
+CYC  1 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0010 ns  width=12214.5 ps
+CYC  2 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  3 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  4 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  5 code=   0 ptr= 0 delay=  1554.12 ps  period=25.0000 ns  width=12214.5 ps
+CYC  6 code= 512 ptr= 8 delay=  6677.30 ps  period=30.1232 ns  width= 7779.0 ps
+CYC  7 code= 512 ptr= 1 delay=  6681.25 ps  period=25.0039 ns  width= 7775.4 ps
+CYC  8 code= 512 ptr= 9 delay=  6677.45 ps  period=24.9962 ns  width= 7779.2 ps
+CYC  9 code= 512 ptr= 2 delay=  6681.28 ps  period=25.0038 ns  width= 7775.3 ps
+CYC 10 code= 512 ptr=10 delay=  6677.36 ps  period=24.9961 ns  width= 7779.3 ps
+CYC 11 code= 512 ptr= 3 delay=  6680.60 ps  period=25.0032 ns  width= 7776.0 ps
+CYC 12 code=1023 ptr= 3 delay= 11787.47 ps  period=30.1069 ns  width= 3334.1 ps
+CYC 13 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 14 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 15 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 16 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+CYC 17 code=1023 ptr= 3 delay= 11787.47 ps  period=25.0000 ns  width= 3334.1 ps
+plot saved

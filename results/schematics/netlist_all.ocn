@@ -1,0 +1,15 @@
+;; netlist_all.ocn -- netlist every cell of DTC_lib as the top cell; copies go to $NLDIR/<cell>.scs
+cells = list("INV" "NAND2" "NOR2" "TG" "MUX2" "DFFR" "WINV" "XOR2" "HA" "FA" "THERM4" "ROT15" "PTR" "ENC"
+             "SKN" "SKP" "MCAP" "DEL" "CUNIT" "CBANK" "FUNIT" "FBANK" "DTC_CORE" "DTC"
+             "tb_INV" "tb_cells" "tb_ENC" "tb_CORE" "tb_DTC" "tb_DTC_const")
+out = getShellEnvVar("NLDIR")
+simulator('spectre)
+foreach( c cells
+  design("DTC_lib" c "schematic")
+  r = errset(createNetlist(?recreateAll t ?display nil))
+  src = sprintf(nil "/home/buet/simulation/%s/spectre/schematic/netlist/input.scs" c)
+  if( isFile(src)
+    then sh(sprintf(nil "grep -v '^// Generated on' %s > %s/%s.scs" src out c)) printf("NL %s ok\n" c)
+    else printf("NL %s FAILED %L\n" c r)))
+printf("NL_DONE\n")
+exit()

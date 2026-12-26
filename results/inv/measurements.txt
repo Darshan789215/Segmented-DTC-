@@ -1,0 +1,1 @@
+RESULT tpHL_ps=16.46 tpLH_ps=17.80 tp_avg_ps=17.13 Pavg_uW=1.519

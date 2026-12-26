@@ -1,0 +1,5 @@
+FUNC samples=38 nand_err=0 nor_err=0 mux_err=0 | dff_edges=9 dff_err=0 | weak_levels=0
+DELAY NAND2 tpHL=15.5 tpLH=20.6 ps
+DELAY NOR2  tpHL=27.1 tpLH=24.0 ps
+DELAY MUX2  D0->Y rise=40.5 fall=42.5 ps  S->Y=620.5 ps
+DELAY DFFR  clk->Q rise=87.8 fall=73.6 ps  RN->Q n/a

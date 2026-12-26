@@ -1,0 +1,21 @@
+Solver-setting check (netlists exactly as simulated, original device sizes, gpdk090 NN, 1.0 V, 27 C)
+Original runs : errpreset=conservative, reltol=1e-3, vabstol=1e-6, default maxstep (log shows 1 ps to 881 ps steps)
+Tight re-runs : errpreset=conservative, reltol=1e-4, vabstol=1e-7, maxstep=2 ps
+
+Full DTC (tb_DTC, first two cycles)         original      tight      difference
+  cycle 0, code 0     rise delay (ps)      1550.58      1550.08      -0.50
+  cycle 1, code 1023  rise delay (ps)     11779.77     11767.45     -12.32   (about 1.2 LSB)
+  cycle 1, code 1023  fall delay (ps)      2570.8       2566.71      -4.1
+  OUT levels (tight run, 1..45 ns): max 1.0154 V, min -0.0080 V; 2 rising and 2 falling crossings = 2 pulses
+
+Delay banks (tb_CORE netlist, one run per code)
+  coarse 0, fine 0    (ps)                 1544.350     1543.814     -0.54
+  coarse 8, fine 0    (ps)                 6666.386     6663.897     -2.49
+  coarse 15, fine 63  (ps)                11775.013    11770.736     -4.28
+  range 0 to 1023 (ps)                    10230.7      10226.9       -3.8   (LSB 9.997 ps instead of 10.001 ps)
+
+Observations
+  - Delays shrink slightly with tighter tolerances; the shift grows with the number of selected cells.
+  - The DTC-minus-bank offset at code 1023 changes from +4.8 ps (original) to -3.3 ps (tight), so the
+    0.56 LSB agreement reported for the full DTC depends on the solver settings.
+  - Not done: a full convergence study (reltol 1e-5, trap vs gear2only) and a tight rerun of all 40 cycles.

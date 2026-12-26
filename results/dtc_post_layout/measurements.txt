@@ -1,0 +1,51 @@
+Complete DTC, post-layout (whole DTC extracted: 23986 R + 16173 C) -- tb_DTC, gpdk090 NN, 1.0 V, 27 C
+40 MHz reference, 40 cycles, new code every cycle; DEM on for cycles 0-20, off for 21-39 (same test as results/dtc).
+table = delay of that code from the post-layout DTC_CORE characterisation (results/layout/post_layout_core_delays.txt)
+err = measured - table - mean offset
+
+DTCOFF fixed offset difference to bank table = 105.67 ps
+DTC cycles=40 out_rising_edges=40 out_falling_edges=40
+DTCERR max_abs_err (offset removed) dem_on=7.20 ps dem_off=4.30 ps
+DTCFALL max falling-edge delay=3004.9 ps  min output pulse width=2368.5 ps
+POWER avg supply = 183.65 uW
+
+CYC  0 code=   0 coarse= 0 fine= 0 dem=1 ptr= 0 table=  2892.19 measured=  2990.66 err= -7.20 ps
+CYC  1 code=1023 coarse=15 fine=63 dem=1 ptr= 0 table= 13076.64 measured= 13186.33 err=  4.02 ps
+CYC  2 code= 958 coarse=14 fine=62 dem=1 ptr=14 table= 12429.77 measured= 12539.01 err=  3.58 ps
+CYC  3 code= 893 coarse=13 fine=61 dem=1 ptr=12 table= 11782.94 measured= 11894.40 err=  5.79 ps
+CYC  4 code= 696 coarse=10 fine=56 dem=1 ptr= 7 table=  9822.47 measured=  9932.22 err=  4.09 ps
+CYC  5 code= 243 coarse= 3 fine=51 dem=1 ptr=10 table=  5314.31 measured=  5417.70 err= -2.28 ps
+CYC  6 code= 290 coarse= 4 fine=34 dem=1 ptr=14 table=  5782.11 measured=  5884.96 err= -2.82 ps
+CYC  7 code= 453 coarse= 7 fine= 5 dem=1 ptr= 6 table=  7403.53 measured=  7509.18 err= -0.02 ps
+CYC  8 code= 900 coarse=14 fine= 4 dem=1 ptr= 5 table= 11851.99 measured= 11961.50 err=  3.85 ps
+CYC  9 code= 591 coarse= 9 fine=15 dem=1 ptr=14 table=  8777.28 measured=  8881.01 err= -1.93 ps
+CYC 10 code= 650 coarse=10 fine=10 dem=1 ptr= 9 table=  9364.26 measured=  9471.41 err=  1.48 ps
+CYC 11 code= 985 coarse=15 fine=25 dem=1 ptr= 9 table= 12698.52 measured= 12806.62 err=  2.43 ps
+CYC 12 code= 280 coarse= 4 fine=24 dem=1 ptr=13 table=  5682.42 measured=  5784.85 err= -3.23 ps
+CYC 13 code= 503 coarse= 7 fine=55 dem=1 ptr= 5 table=  7901.78 measured=  8009.24 err=  1.80 ps
+CYC 14 code= 182 coarse= 2 fine=54 dem=1 ptr= 7 table=  4707.22 measured=  4809.77 err= -3.11 ps
+CYC 15 code= 629 coarse= 9 fine=53 dem=1 ptr= 1 table=  9155.75 measured=  9263.71 err=  2.29 ps
+CYC 16 code= 928 coarse=14 fine=32 dem=1 ptr= 0 table= 12131.38 measured= 12239.21 err=  2.16 ps
+CYC 17 code=1003 coarse=15 fine=43 dem=1 ptr= 0 table= 12877.86 measured= 12986.91 err=  3.39 ps
+CYC 18 code= 810 coarse=12 fine=42 dem=1 ptr=12 table= 10957.18 measured= 11063.74 err=  0.89 ps
+CYC 19 code= 205 coarse= 3 fine=13 dem=1 ptr= 0 table=  4935.75 measured=  5037.13 err= -4.29 ps
+CYC 20 code= 140 coarse= 2 fine=12 dem=1 ptr= 2 table=  4288.85 measured=  4389.60 err= -4.92 ps
+CYC 21 code= 343 coarse= 5 fine=23 dem=0 ptr= 7 table=  6309.39 measured=  6412.45 err= -2.60 ps
+CYC 22 code= 914 coarse=14 fine=18 dem=0 ptr= 6 table= 11991.78 measured= 12099.41 err=  1.96 ps
+CYC 23 code= 977 coarse=15 fine=17 dem=0 ptr= 6 table= 12618.74 measured= 12726.69 err=  2.28 ps
+CYC 24 code= 528 coarse= 8 fine=16 dem=0 ptr=14 table=  8150.33 measured=  8254.13 err= -1.86 ps
+CYC 25 code= 767 coarse=11 fine=63 dem=0 ptr=10 table= 10528.95 measured= 10636.06 err=  1.44 ps
+CYC 26 code= 430 coarse= 6 fine=46 dem=0 ptr= 1 table=  7175.41 measured=  7279.83 err= -1.25 ps
+CYC 27 code= 365 coarse= 5 fine=45 dem=0 ptr= 6 table=  6528.55 measured=  6632.21 err= -2.01 ps
+CYC 28 code= 424 coarse= 6 fine=40 dem=0 ptr=12 table=  7115.71 measured=  7219.79 err= -1.59 ps
+CYC 29 code= 739 coarse=11 fine=35 dem=0 ptr= 8 table= 10250.53 measured= 10356.47 err=  0.27 ps
+CYC 30 code= 546 coarse= 8 fine=34 dem=0 ptr= 1 table=  8329.82 measured=  8434.39 err= -1.10 ps
+CYC 31 code= 981 coarse=15 fine=21 dem=0 ptr= 1 table= 12658.64 measured= 12766.70 err=  2.39 ps
+CYC 32 code= 916 coarse=14 fine=20 dem=0 ptr= 0 table= 12011.74 measured= 12118.85 err=  1.44 ps
+CYC 33 code= 351 coarse= 5 fine=31 dem=0 ptr= 5 table=  6389.12 measured=  6492.23 err= -2.56 ps
+CYC 34 code= 154 coarse= 2 fine=26 dem=0 ptr= 7 table=  4428.49 measured=  4529.85 err= -4.30 ps
+CYC 35 code= 217 coarse= 3 fine=25 dem=0 ptr=10 table=  5055.43 measured=  5157.59 err= -3.50 ps
+CYC 36 code= 776 coarse=12 fine= 8 dem=0 ptr= 7 table= 10618.17 measured= 10723.89 err=  0.05 ps
+CYC 37 code= 999 coarse=15 fine=39 dem=0 ptr= 7 table= 12838.04 measured= 12946.96 err=  3.25 ps
+CYC 38 code= 934 coarse=14 fine=38 dem=0 ptr= 6 table= 12191.16 measured= 12299.34 err=  2.51 ps
+CYC 39 code= 613 coarse= 9 fine=37 dem=0 ptr= 0 table=  8996.62 measured=  9101.46 err= -0.83 ps

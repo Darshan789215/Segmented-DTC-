@@ -1,0 +1,129 @@
+// Generated for: spectre
+// Generated on: Nov 12 13:20:03 2026
+// Design library name: DTC_lib
+// Design cell name: tb_cells
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters VDD=1.0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+
+// Library name: DTC_lib
+// Cell name: NAND2
+// View name: schematic
+subckt NAND2 A B VDD VSS Y
+    MP1 (Y B VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MP0 (Y A VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN1 (n1 B VSS VSS) gpdk090_nmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (Y A n1 VSS) gpdk090_nmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+ends NAND2
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: NOR2
+// View name: schematic
+subckt NOR2 A B VDD VSS Y
+    MP1 (Y B p1 VDD) gpdk090_pmos1v w=(960n) l=100n as=5.568e-13 \
+        ad=5.568e-13 ps=2e-06 pd=2e-06 m=(1)*(1) simM=(1)*(1)
+    MP0 (p1 A VDD VDD) gpdk090_pmos1v w=(960n) l=100n as=5.568e-13 \
+        ad=5.568e-13 ps=2e-06 pd=2e-06 m=(1)*(1) simM=(1)*(1)
+    MN1 (Y B VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (Y A VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends NOR2
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: INV
+// View name: schematic
+subckt INV IN OUT VDD VSS
+    MP0 (OUT IN VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (OUT IN VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends INV
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: TG
+// View name: schematic
+subckt TG A B C CB VDD VSS
+    MP0 (A CB B VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (A C B VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends TG
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: MUX2
+// View name: schematic
+subckt MUX2 D0 D1 S VDD VSS Y
+    IB1 (xb Y VDD VSS) INV
+    IB0 (x xb VDD VSS) INV
+    ISB (S sb VDD VSS) INV
+    TG1 (D1 x S sb VDD VSS) TG
+    TG0 (D0 x sb S VDD VSS) TG
+ends MUX2
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: DFFR
+// View name: schematic
+subckt DFFR CLK D Q RN VDD VSS
+    IQ (s1 Q VDD VSS) INV
+    IFM (m2 fbm VDD VSS) INV
+    ICK1 (ckb cki VDD VSS) INV
+    ICK0 (CLK ckb VDD VSS) INV
+    TGSF (fbs s1 ckb cki VDD VSS) TG
+    TGS (m2 s1 cki ckb VDD VSS) TG
+    TGMF (fbm m1 cki ckb VDD VSS) TG
+    TGM (D m1 ckb cki VDD VSS) TG
+    NDS (Q RN VDD VSS fbs) NAND2
+    NDM (m1 RN VDD VSS m2) NAND2
+ends DFFR
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: tb_cells
+// View name: schematic
+V0 (vdd 0) vsource dc=VDD type=dc
+VRN (rn 0) vsource type=pulse val0=0 val1=VDD period=2 delay=2.2n rise=20p \
+        fall=20p width=1
+VD (d 0) vsource type=pulse val0=0 val1=VDD period=6n delay=0.5n rise=20p \
+        fall=20p width=3n
+VCLK (clk 0) vsource type=pulse val0=0 val1=VDD period=2n delay=1n \
+        rise=20p fall=20p width=1n
+VS (s 0) vsource type=pulse val0=0 val1=VDD period=16n delay=0.4n rise=20p \
+        fall=20p width=8n
+VB (b 0) vsource type=pulse val0=0 val1=VDD period=8n delay=0.6n rise=20p \
+        fall=20p width=4n
+VA (a 0) vsource type=pulse val0=0 val1=VDD period=4n delay=1n rise=20p \
+        fall=20p width=2n
+XNAND (a b vdd 0 y_nand) NAND2
+CXDFF (q 0) capacitor c=2f
+CXMUX (y_mux 0) capacitor c=2f
+CXNOR (y_nor 0) capacitor c=2f
+CXNAND (y_nand 0) capacitor c=2f
+XNOR (a b vdd 0 y_nor) NOR2
+XMUX (a b s vdd 0 y_mux) MUX2
+XDFF (clk d q rn vdd 0) DFFR
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=20n errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub

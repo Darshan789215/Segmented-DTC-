@@ -1,0 +1,44 @@
+// Generated for: spectre
+// Generated on: Nov 12 13:17:21 2026
+// Design library name: DTC_lib
+// Design cell name: tb_INV
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters VDD=1.0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+
+// Library name: DTC_lib
+// Cell name: INV
+// View name: schematic
+subckt INV IN OUT VDD VSS
+    MP0 (OUT IN VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (OUT IN VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends INV
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: tb_INV
+// View name: schematic
+V0 (vdd 0) vsource dc=VDD type=dc
+V1 (in 0) vsource type=pulse val0=0 val1=VDD period=4n delay=1n rise=20p \
+        fall=20p width=2n
+I1 (n1 out vdd 0) INV
+I0 (in n1 vdd 0) INV
+C0 (out 0) capacitor c=2f
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=9n errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segmented DTC Explorer</title>
+<meta name="claude:search" content="Interactive model of a 10-bit coarse-fine digital-to-time converter encoder. Set the input bits, clock it, and watch the thermometer code, pointer rotation, delay cells, varactor units and the rise and fall timing of the output.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* layout: controls bar, readouts, timing diagram, then the signal chain stage by stage */
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#16202e;--soft:#5b6779;--line:#d5dbe4;--coarse:#1f5fbf;--fine:#c2620a;--out:#0d8a6a;--clk:#8b4bb3;--off:#e7ebf1;
+ --body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131b;--panel:#171f2b;--ink:#e6ecf5;--soft:#97a4b8;--line:#2a3546;--coarse:#5b9bff;--fine:#f09a45;--out:#39c9a0;--clk:#c58cec;--off:#232d3d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131b;--panel:#171f2b;--ink:#e6ecf5;--soft:#97a4b8;--line:#2a3546;--coarse:#5b9bff;--fine:#f09a45;--out:#39c9a0;--clk:#c58cec;--off:#232d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:26px;text-wrap:balance} h2{margin:0 0 8px;font-size:17px}
+p{margin:6px 0;max-width:75ch} .soft{color:var(--soft);font-size:13.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button,input{font:inherit;color:inherit}
+button{background:var(--off);border:1px solid var(--line);border-radius:7px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--coarse)} button:focus-visible,input:focus-visible{outline:2px solid var(--coarse);outline-offset:2px}
+button.primary{background:var(--coarse);border-color:var(--coarse);color:#fff;font-weight:600}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.bits{display:flex;gap:16px;flex-wrap:wrap} .grp{display:flex;gap:4px;align-items:flex-end}
+.bit{display:flex;flex-direction:column;align-items:center;gap:2px;font:12px var(--mono);color:var(--soft)}
+.bit button{width:34px;height:42px;padding:0;font:600 18px var(--mono)}
+.grp.c .bit button[aria-pressed="true"]{background:var(--coarse);border-color:var(--coarse);color:#fff}
+.grp.f .bit button[aria-pressed="true"]{background:var(--fine);border-color:var(--fine);color:#fff}
+input[type=number]{width:92px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);font-family:var(--mono)}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--coarse)}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.read{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.read b{display:block;font:600 21px var(--mono);font-variant-numeric:tabular-nums} .read span{font-size:12.5px;color:var(--soft)}
+.scroll{overflow-x:auto} svg{display:block;width:100%;height:auto;font-family:var(--mono)} .wide svg{min-width:720px}
+.cells{display:grid;grid-template-columns:repeat(15,minmax(34px,1fr));gap:4px;min-width:600px}
+.cell{border:1px solid var(--line);background:var(--off);border-radius:5px;text-align:center;font:12px var(--mono);padding:5px 0;transition:background .2s}
+.cell.on{background:var(--coarse);border-color:var(--coarse);color:#fff;font-weight:600}
+.cell.ptr{box-shadow:0 0 0 2px var(--clk)}
+.lbl{font:12.5px var(--mono);color:var(--soft);margin:10px 0 4px}
+.chain{display:flex;gap:3px;min-width:780px;align-items:stretch}
+.cu{flex:1;border:1px solid var(--line);border-radius:5px;text-align:center;font:11px var(--mono);padding:6px 0;background:var(--off);transition:background .2s}
+.cu.on{background:var(--coarse);border-color:var(--coarse);color:#fff} .cu.dummy{border-style:dashed;color:var(--soft);background:transparent}
+.cu.pulse,.unit.pulse{outline:3px solid var(--out);outline-offset:1px}
+.groups{display:flex;flex-wrap:wrap;gap:10px}
+.ug{border:1px solid var(--line);border-radius:6px;padding:6px}
+.units{display:grid;gap:3px;grid-auto-flow:column;grid-template-rows:repeat(4,12px);grid-auto-columns:12px}
+.unit{background:var(--off);border:1px solid var(--line);border-radius:2px} .unit.on{background:var(--fine);border-color:var(--fine)}
+table{border-collapse:collapse;width:100%;font:13px var(--mono);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap} th{color:var(--soft);font-weight:600}
+.use{display:grid;grid-template-columns:repeat(15,minmax(26px,1fr));gap:4px;align-items:end;height:96px;min-width:460px}
+.use div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:11px var(--mono);color:var(--soft)}
+.use i{display:block;width:100%;background:var(--coarse);border-radius:3px 3px 0 0}
+.eq{font:14px var(--mono);background:var(--off);border-radius:7px;padding:9px 11px;overflow-x:auto;white-space:pre}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>Segmented DTC Explorer</h1>
+ <p>A 10-bit digital-to-time converter delays the rising edge of a 40 MHz clock by <b>offset + code × 10 ps</b>. Set a code, then clock it through the same blocks as the Cadence design.</p>
+</header>
+
+<section aria-label="Controls">
+ <div class="bits" id="bits"></div>
+ <div class="row" style="margin-top:12px">
+  <label for="num">Code</label><input id="num" type="number" min="0" max="1023">
+  <input id="range" type="range" min="0" max="1023" aria-label="Code slider">
+  <button data-code="0">0</button><button data-code="429">429</button><button data-code="512">512</button><button data-code="1023">1023</button>
+ </div>
+ <div class="row" style="margin-top:12px">
+  <button class="primary" id="clock">Send one clock cycle</button>
+  <button id="auto" aria-pressed="false">Auto run random codes</button>
+  <button id="dem" aria-pressed="true">DEM rotation: on</button>
+  <span class="row" style="gap:4px"><button id="m_sch" aria-pressed="false">Schematic</button><button id="m_post" aria-pressed="true">After layout</button></span>
+  <button id="reset">Reset</button>
+ </div>
+</section>
+
+<div class="reads" id="reads"></div>
+
+<section>
+ <h2>Timing: rise offset and fall offset</h2>
+ <div class="scroll wide"><svg id="wave" viewBox="0 0 1000 300" role="img" aria-label="Reference, output and register clock waveforms"></svg></div>
+ <p class="soft">Only the <b>rising</b> edge carries the code. The skewed inverters let the <b>falling</b> edge through quickly, so the delay line is empty well before the next cycle. When OUT falls, the registers load the next code (green band).</p>
+</section>
+
+<section>
+ <h2>1. Split the code</h2>
+ <div class="eq" id="split"></div>
+</section>
+
+<section>
+ <h2>2. Thermometer code, pointer and rotator</h2>
+ <div class="scroll"><div class="lbl">T[14:0] from the thermometer converter (cell 0 on the left)</div><div class="cells" id="therm"></div>
+ <div class="lbl">SEL[14:0] after the rotator (purple ring = pointer position)</div><div class="cells" id="sel"></div></div>
+ <div class="lbl">Pointer update, P ← (P + C) mod 15</div>
+ <div class="eq" id="ptr"></div>
+</section>
+
+<section>
+ <h2>3. Coarse bank: 15 cells of about 640 ps</h2>
+ <div class="scroll"><div class="chain" id="chain"></div></div>
+ <p class="soft">A lit cell sends the edge through its delay element; a dark cell bypasses it. Dashed cells are dummies (UDA, UD0, UD1), always bypassed, so every real cell sees the same neighbours.</p>
+</section>
+
+<section>
+ <h2>4. Fine bank: 63 varactor units on one slow node</h2>
+ <div class="groups" id="fine"></div>
+ <p class="soft">Bit k switches 2<sup>k</sup> identical units. Each lit unit adds capacitance to node X and about 10 ps of delay.</p>
+</section>
+
+<section>
+ <h2>Rise and fall delay over all 1024 codes</h2>
+ <div class="scroll wide"><svg id="plot" viewBox="0 0 1000 300" role="img" aria-label="Rise and fall delay against code"></svg></div>
+</section>
+
+<section>
+ <h2>Cycle history and cell use</h2>
+ <div class="lbl">How often each coarse cell has been used. With DEM on the bars even out.</div>
+ <div class="scroll"><div class="use" id="use"></div></div>
+ <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Cycle</th><th>Code</th><th>C</th><th>F</th><th>P before</th><th>Cells used</th><th>P after</th><th>Rise (ps)</th><th>Fall (ps)</th></tr></thead><tbody id="hist"></tbody></table></div>
+</section>
+
+<section>
+ <h2>Where the numbers come from</h2>
+ <p class="soft">Rise delays are Spectre results from the project (gpdk090, typical, 1.0 V, 27 °C): 16 coarse and 64 fine settings added together, plus the full-DTC wiring offset. Fall delays are fitted to simulated points: 3 codes for the schematic (original sizes), 39 cycles for the extracted layout (within about 25 ps). The model ignores mismatch and the few-picosecond effect of neighbouring cells. Gate-level glitches and the encoder's internal gate delays are not simulated here.</p>
+</section>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const REF_HIGH = 12550, PERIOD = 25000;
+let code = 429, P = 0, dem = true, mode = 'post', hist = [], use = Array(15).fill(0), timer = null, anim = [];
+
+const split = d => [d >> 6, d & 63];
+function delays(d, m = mode){
+  const [C, F] = split(d), t = DATA[m];
+  return {rise: t.tc[C] + t.tf[F] - t.tf[0] + t.off, fall: t.fall[0] + t.fall[1]*C + t.fall[2]*F};
+}
+const used = (C, p) => Array.from({length: C}, (_, i) => ((dem ? p : 0) + i) % 15);
+const f0 = v => Math.round(v).toLocaleString('en-US');
+
+function cellsHtml(on, ring){
+  return Array.from({length: 15}, (_, i) => `<div class="cell${on.includes(i) ? ' on' : ''}${ring === i ? ' ptr' : ''}">${i}<br>${on.includes(i) ? 1 : 0}</div>`).join('');
+}
+
+function render(){
+  const [C, F] = split(code), d = delays(code), sel = used(C, P);
+  document.querySelectorAll('.bit button').forEach(b => {const v = (code >> +b.dataset.b) & 1; b.textContent = v; b.setAttribute('aria-pressed', v === 1);});
+  if (document.activeElement !== $('num')) $('num').value = code;
+  $('range').value = code;
+  const width = REF_HIGH - d.rise + d.fall, zero = delays(0);
+  $('reads').innerHTML = [
+    [f0(d.rise) + ' ps', 'Rise delay: REF↑ to OUT↑'],
+    [f0(d.fall) + ' ps', 'Fall delay: REF↓ to OUT↓'],
+    [f0(zero.rise) + ' ps', 'Fixed rise offset (code 0)'],
+    [f0(d.rise - zero.rise) + ' ps', `Added by the code (ideal ${f0(code*10)})`],
+    [(width/1000).toFixed(2) + ' ns', 'OUT pulse width (REF is 12.55)']
+  ].map(([b, s]) => `<div class="read"><b>${b}</b><span>${s}</span></div>`).join('');
+  const bin = code.toString(2).padStart(10, '0');
+  $('split').textContent = `D = ${code} = ${bin.slice(0,4)} ${bin.slice(4)}\ncoarse C = D[9:6] = ${C}   →  ${C} cells × 640 ps = ${C*640} ps\nfine   F = D[5:0] = ${F}   →  ${F} units × 10 ps  = ${F*10} ps\nideal added delay = ${code} × 10 ps = ${code*10} ps`;
+  $('therm').innerHTML = cellsHtml(Array.from({length: C}, (_, i) => i));
+  $('sel').innerHTML = cellsHtml(sel, dem ? P : 0);
+  const S = P + C, ge = S >= 15 ? 1 : 0, Pn = (S + ge) & 15, b = (v, n) => v.toString(2).padStart(n, '0');
+  $('ptr').textContent = `P = ${P} (${b(P,4)})   C = ${C} (${b(C,4)})\nadder: S = P + C = ${S} (${b(S,5)})\nS ≥ 15 ? ${ge ? 'yes → add 1 and drop the top bit (same as − 15)' : 'no → keep S'}\nnew P = ${Pn}` +
+    (dem ? `\nrotator: SEL[i] = T[(i − ${P}) mod 15]` : `\nDEM off: the rotator sees 0, so cells 0..C−1 are used (P still counts)`);
+  $('chain').innerHTML = ['UDA','UD0'].map(n => `<div class="cu dummy">${n}<br>skip</div>`).join('') +
+    Array.from({length: 15}, (_, i) => `<div class="cu${sel.includes(i) ? ' on' : ''}">U${i}<br>${sel.includes(i) ? '+640' : 'skip'}</div>`).join('') + '<div class="cu dummy">UD1<br>skip</div>';
+  $('fine').innerHTML = [5,4,3,2,1,0].map(k => {const on = (F >> k) & 1, n = 1 << k;
+    return `<div class="ug"><div class="lbl" style="margin:0 0 4px">F${k} = ${on} · ${n} unit${n>1?'s':''}</div><div class="units">${`<div class="unit${on?' on':''}"></div>`.repeat(n)}</div></div>`;}).join('');
+  wave(d); plot(); history();
+}
+
+function wave(d){
+  const X = ps => 70 + (ps + 1000) / 28000 * 915;
+  const trace = (y, edges, color, name) => {
+    let lvl = 0, path = `M${X(-1000)} ${y}`;
+    for (const [t, v] of edges){ if (t > 27000) break; path += `H${X(t)}V${y - v*40}`; lvl = v; }
+    return `<path d="${path}H${X(27000)}" fill="none" stroke="var(${color})" stroke-width="2.5"/><text x="8" y="${y-14}" fill="var(${color})" font-size="14">${name}</text>`;
+  };
+  const dim = (a, b, y, label, color) => `<path d="M${X(a)} ${y}H${X(b)}M${X(a)} ${y-5}v10M${X(b)} ${y-5}v10" stroke="var(${color})" fill="none"/><text x="${(X(a)+X(b))/2}" y="${y-7}" text-anchor="middle" font-size="12.5" fill="var(${color})">${label}</text>`;
+  const oR = d.rise, oF = REF_HIGH + d.fall, upd = oF + 150;
+  let s = '';
+  for (let t = 0; t <= 25000; t += 5000) s += `<path d="M${X(t)} 18V272" stroke="var(--line)"/><text x="${X(t)}" y="290" text-anchor="middle" font-size="12" fill="var(--soft)">${t/1000} ns</text>`;
+  s += `<rect x="${X(upd)}" y="18" width="${X(25000)-X(upd)}" height="254" fill="var(--out)" opacity="0.10"/>`;
+  s += trace(80, [[0,1],[REF_HIGH,0],[PERIOD,1]], '--ink', 'REF');
+  s += trace(170, [[oR,1],[oF,0],[PERIOD+oR,1]], '--out', 'OUT');
+  s += trace(250, [[-1000,1],[oR+100,0],[upd,1],[PERIOD+oR+100,0]], '--clk', 'CLK');
+  s += dim(0, oR, 112, `rise offset ${f0(d.rise)} ps`, '--coarse');
+  s += dim(REF_HIGH, oF, 112, `fall offset ${f0(d.fall)} ps`, '--fine');
+  s += `<path d="M${X(upd)} 195V250" stroke="var(--clk)" stroke-dasharray="4 3"/><text x="${X(upd)+6}" y="204" font-size="12.5" fill="var(--clk)">registers load here</text>`;
+  s += `<circle id="dot" r="6" cy="40" cx="${X(0)}" fill="var(--coarse)" opacity="0"/>`;
+  $('wave').innerHTML = s;
+}
+
+function plot(){
+  const X = c => 70 + c/1023*905, Y = v => 262 - v/14000*240;
+  const line = (key, color) => `<polyline fill="none" stroke="var(${color})" stroke-width="2" points="${Array.from({length: 342}, (_, i) => Math.min(i*3, 1023)).map(c => X(c) + ',' + Y(delays(c)[key])).join(' ')}"/>`;
+  let s = '';
+  for (let v = 0; v <= 14000; v += 2000) s += `<path d="M70 ${Y(v)}H975" stroke="var(--line)"/><text x="62" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${v/1000} ns</text>`;
+  for (let c = 0; c <= 1023; c += 128) s += `<text x="${X(c)}" y="282" text-anchor="middle" font-size="12" fill="var(--soft)">${c}</text>`;
+  s += line('rise', '--coarse') + line('fall', '--fine');
+  const d = delays(code);
+  s += `<path d="M${X(code)} 22V262" stroke="var(--soft)" stroke-dasharray="4 3"/><circle cx="${X(code)}" cy="${Y(d.rise)}" r="5" fill="var(--coarse)"/><circle cx="${X(code)}" cy="${Y(d.fall)}" r="5" fill="var(--fine)"/>`;
+  s += `<text x="90" y="34" font-size="13" fill="var(--coarse)">rise delay (programmable)</text><text x="90" y="52" font-size="13" fill="var(--fine)">fall delay (reset)</text><text x="975" y="297" text-anchor="end" font-size="12" fill="var(--soft)">code</text>`;
+  $('plot').innerHTML = s;
+}
+
+function history(){
+  const max = Math.max(1, ...use);
+  $('use').innerHTML = use.map((u, i) => `<div>${u}<i style="height:${u/max*60}px"></i>${i}</div>`).join('');
+  $('hist').innerHTML = hist.length ? hist.slice().reverse().map(h => `<tr><td>${h.n}</td><td>${h.code}</td><td>${h.C}</td><td>${h.F}</td><td>${h.p}</td><td>${h.cells || '–'}</td><td>${h.pn}</td><td>${f0(h.rise)}</td><td>${f0(h.fall)}</td></tr>`).join('')
+    : '<tr><td colspan="9" style="text-align:left">Press “Send one clock cycle” to start the history.</td></tr>';
+}
+
+function travel(){
+  anim.forEach(clearTimeout); anim = [];
+  document.querySelectorAll('.pulse').forEach(e => e.classList.remove('pulse'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let t = 0;
+  [...document.querySelectorAll('.cu')].forEach(el => {
+    anim.push(setTimeout(() => el.classList.add('pulse'), t));
+    t += el.classList.contains('on') ? 170 : 40;
+    anim.push(setTimeout(() => el.classList.remove('pulse'), t));
+  });
+  const dot = $('dot'), d = delays(code), x0 = 70 + 1000/28000*915, x1 = 70 + (d.rise+1000)/28000*915, start = performance.now(), dur = t + 150;
+  dot.setAttribute('opacity', 1);
+  const step = now => { const k = Math.min(1, (now-start)/dur); dot.setAttribute('cx', x0 + (x1-x0)*k); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function clockOnce(){
+  const [C, F] = split(code), sel = used(C, P), d = delays(code), pn = (P + C) % 15;
+  sel.forEach(i => use[i]++);
+  hist.push({n: hist.length + 1, code, C, F, p: P, cells: sel.join(' '), pn, rise: d.rise, fall: d.fall});
+  travel();
+  P = pn;
+  history();
+  anim.push(setTimeout(() => { if (!timer) render(); }, 15*170 + 700));
+}
+
+function stopAuto(){ clearInterval(timer); timer = null; $('auto').setAttribute('aria-pressed', 'false'); }
+function setCode(v){ stopAuto(); code = Math.max(0, Math.min(1023, Math.round(+v) || 0)); anim.forEach(clearTimeout); render(); }
+
+$('bits').innerHTML = [['c', [9,8,7,6], 'coarse'], ['f', [5,4,3,2,1,0], 'fine']].map(([cls, list, name]) =>
+  `<div><div class="lbl" style="margin:0 0 4px">${name} bits</div><div class="grp ${cls}">${list.map(b => `<div class="bit"><button data-b="${b}" aria-label="Bit D${b}"></button>D${b}</div>`).join('')}</div></div>`).join('');
+$('bits').addEventListener('click', e => { const b = e.target.dataset.b; if (b !== undefined) setCode(code ^ (1 << +b)); });
+$('num').addEventListener('input', e => { if (e.target.value !== '') setCode(e.target.value); });
+$('range').addEventListener('input', e => setCode(e.target.value));
+document.querySelectorAll('[data-code]').forEach(b => b.onclick = () => setCode(b.dataset.code));
+$('clock').onclick = () => { stopAuto(); anim.forEach(clearTimeout); render(); clockOnce(); };
+$('auto').onclick = () => {
+  if (timer) { stopAuto(); render(); return; }
+  $('auto').setAttribute('aria-pressed', 'true');
+  timer = setInterval(() => { code = Math.floor(Math.random()*1024); render(); clockOnce(); }, 1300);
+};
+$('dem').onclick = () => { dem = !dem; $('dem').setAttribute('aria-pressed', dem); $('dem').textContent = 'DEM rotation: ' + (dem ? 'on' : 'off'); render(); };
+['sch','post'].forEach(m => $('m_' + m).onclick = () => { mode = m; $('m_sch').setAttribute('aria-pressed', m === 'sch'); $('m_post').setAttribute('aria-pressed', m === 'post'); render(); });
+$('reset').onclick = () => { stopAuto(); anim.forEach(clearTimeout); P = 0; hist = []; use = Array(15).fill(0); code = 429; render(); };
+
+// start in a working state: three cycles already clocked
+[320, 453, 389].forEach(c => { code = c; const [C, F] = split(c), sel = used(C, P), d = delays(c), pn = (P + C) % 15; sel.forEach(i => use[i]++);
+  hist.push({n: hist.length + 1, code: c, C, F, p: P, cells: sel.join(' '), pn, rise: d.rise, fall: d.fall}); P = pn; });
+code = 429;
+render();
+</script>
+</body>
+</html>

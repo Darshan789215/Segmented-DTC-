@@ -1,0 +1,105 @@
+Mismatch test of the DEM (rotation) in the segmented DTC -- gpdk090 NN + PDK mismatch models
+(statistics block stat_mis, part of section NN: Vt, mobility and W/L/tox mismatch of every MOS)
+VDD 1.0 V, 27 C. Spectre Monte Carlo, variations=mismatch, seed 20261127. Fine bank at code 0.
+Ideal line = straight line through the measured end points (coarse 0 and coarse 15);
+1 LSB = (delay at coarse 15 - delay at coarse 0) / 960, about 10 ps.
+
+STEP A: delay banks (DTC_CORE), 30 chips. Each run measures the base delay, the delay with
+each single coarse cell on, all 15 cells on, and cells 0..6 on.
+Coarse unit cell delay, all chips   : mean 647.26 ps, sigma 35.49 ps (5.48 %), min 545.03, max 799.56 ps
+Neighbour effect c (from all-15-on) : 4.42 to 5.14 ps per adjacent pair of selected cells
+Model check, cells 0..6 on          : measured - model = -2.60 to 1.77 ps
+  model: delay = base + sum of single-cell increments - c * (cells - groups of adjacent cells)
+
+Coarse code error (LSB):
+  DEM off : cells 0..N-1 every time -> a fixed error per code (static INL)
+  DEM on  : cells P..P+N-1, P moves every cycle -> the error changes from cycle to cycle;
+            averaged over the 15 pointer positions every cell is used equally often
+Over 30 chips:
+  DEM off, max |INL|                : mean 10.59 LSB, worst 25.91 LSB
+  DEM on,  max |time-average error| : mean 0.45 LSB, worst 0.47 LSB
+  DEM on,  per-cycle error rms      : mean 5.51 LSB, worst 10.71 LSB
+  DEM on,  per-cycle error max      : mean 13.78 LSB, worst 25.91 LSB
+
+chip  base(ps)  cell min  cell max  sigma   c(ps)  LSB(ps)  INL off  DEM-on avg  DEM-on rms  DEM-on max
+   1   1549.83    570.27    727.15  43.80    4.76   10.054    12.80        0.44        9.32       23.86
+   2   1561.97    582.93    717.89  33.46    4.88   10.101     8.10        0.45        4.91       13.29
+   3   1515.31    591.72    689.95  30.88    4.89   10.024    16.05        0.46        7.39       17.24
+   4   1558.77    572.32    799.56  52.74    4.88   10.141    21.96        0.45        9.87       22.44
+   5   1565.75    572.59    685.86  29.21    5.05   10.130     8.71        0.47        5.65       12.44
+   6   1590.43    605.23    690.67  23.36    5.03   10.039     4.29        0.47        2.97        7.02
+   7   1538.15    589.15    732.70  37.77    4.82   10.071     6.07        0.45        4.82       12.04
+   8   1541.86    567.50    704.55  34.99    4.81   10.094     8.65        0.44        5.75       13.48
+   9   1564.13    607.10    738.91  43.36    4.82   10.215    25.91        0.44       10.25       25.91
+  10   1521.91    554.49    675.91  33.02    4.42    9.700     8.63        0.43        4.02       11.66
+  11   1536.59    605.81    694.09  27.62    4.73   10.055     7.98        0.44        4.01       11.02
+  12   1500.30    616.27    674.81  19.37    4.92    9.985     5.95        0.46        2.49        7.00
+  13   1594.79    571.37    699.01  33.65    4.91   10.213     7.45        0.45        5.23       11.88
+  14   1576.31    588.56    710.64  32.94    4.97   10.054     6.53        0.46        4.85       12.52
+  15   1547.36    601.40    721.88  36.31    5.14   10.206     8.43        0.47        4.19       12.85
+  16   1581.49    588.22    720.06  34.09    5.05   10.021    12.87        0.47        6.19       15.48
+  17   1525.98    567.75    707.84  38.22    4.86    9.922    15.21        0.46        5.87       15.21
+  18   1528.11    617.29    691.64  22.55    5.09   10.007     9.20        0.47        3.82        9.71
+  19   1618.35    569.46    733.43  44.75    4.83   10.071    15.52        0.45        6.11       16.00
+  20   1540.29    545.03    724.64  44.99    5.02   10.157    20.17        0.46       10.71       25.37
+  21   1562.30    588.94    730.44  40.85    5.01   10.147    11.63        0.46        4.11       12.12
+  22   1530.13    571.07    710.77  37.63    4.99   10.121     8.99        0.46        4.20       10.83
+  23   1566.23    573.41    699.60  35.59    4.49    9.930    13.43        0.42        5.55       13.88
+  24   1548.02    590.69    732.94  34.02    4.98   10.132    11.59        0.46        6.43       14.32
+  25   1452.83    583.79    679.00  29.15    4.76    9.756     6.95        0.46        3.25        8.89
+  26   1510.60    595.27    717.55  33.49    4.89   10.077     7.83        0.45        5.11       13.80
+  27   1601.25    593.17    727.95  39.53    4.71   10.050     5.96        0.44        4.35        9.78
+  28   1603.92    588.19    726.07  37.74    5.05    9.974     9.39        0.47        6.60       15.18
+  29   1490.29    593.75    711.34  33.43    4.82    9.994     3.75        0.45        3.19        7.59
+  30   1574.35    590.10    692.58  35.00    4.61    9.831     7.79        0.44        4.06       10.59
+
+STEP B: complete DTC (encoder + banks, real DWA pointer), one mismatch chip, 38 cycles at 40 MHz
+Base delay (code 0)                 : 1535.58 ps
+Cell delays via code 64, DEM on     : 641.8 625.5 678.2 618.0 603.8 637.8 611.5 649.6 636.2 695.2 635.1 609.8 639.6 671.7 608.9 ps (cells 0..14)
+  cell mean 637.51 ps, sigma 27.05 ps; code 960 (all cells) 11045.69 ps; c = 3.75 ps; LSB 9.906 ps
+Code 448 ideal (end-point line)     : 5973.63 ps
+Code 448, DEM off, 4 cycles         : 5929.86 5929.87 5929.87 5929.58 ps
+  error -43.84 ps = -4.43 LSB, identical every cycle (model predicts 5929.59 ps)
+Code 448, DEM on, 15 cycles         : 5929.87 to 6050.00 ps, average 5977.50 ps
+  error of the 15-cycle average 3.87 ps = 0.39 LSB; per-cycle error rms 3.42 LSB
+  measured vs model (from the 15 single-cell delays): max difference 1.70 ps
+
+Per cycle: k code dem pointer_after delay_ps
+CYC  0    0 1  0    1534.56
+CYC  1    0 1  0    1535.58
+CYC  2   64 1  1    2177.37
+CYC  3   64 1  2    2161.11
+CYC  4   64 1  3    2213.73
+CYC  5   64 1  4    2153.53
+CYC  6   64 1  5    2139.38
+CYC  7   64 1  6    2173.35
+CYC  8   64 1  7    2147.07
+CYC  9   64 1  8    2185.15
+CYC 10   64 1  9    2171.80
+CYC 11   64 1 10    2230.76
+CYC 12   64 1 11    2170.68
+CYC 13   64 1 12    2145.34
+CYC 14   64 1 13    2175.21
+CYC 15   64 1 14    2207.25
+CYC 16   64 1  0    2144.52
+CYC 17  448 0  7    5929.86
+CYC 18  448 0 14    5929.87
+CYC 19  448 0  6    5929.87
+CYC 20  448 0 13    5929.58
+CYC 21  448 1  5    5965.80
+CYC 22  448 1 12    5988.51
+CYC 23  448 1  4    6000.26
+CYC 24  448 1 11    5981.56
+CYC 25  448 1  3    5993.12
+CYC 26  448 1 10    5966.58
+CYC 27  448 1  2    5950.97
+CYC 28  448 1  9    5948.73
+CYC 29  448 1  1    6019.51
+CYC 30  448 1  8    5937.45
+CYC 31  448 1  0    6010.20
+CYC 32  448 1  7    5929.87
+CYC 33  448 1 14    6050.00
+CYC 34  448 1  6    5930.68
+CYC 35  448 1 13    5989.21
+CYC 36  960 1 13   11045.69
+CYC 37    0 1 13    1535.78

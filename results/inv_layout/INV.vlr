@@ -1,0 +1,7 @@
+avSimName = "auLvs"
+avLibName = "DTC_lib"
+avCellName = "INV"
+avViewName = "schematic"
+avViewList = "auLvs schematic symbol"
+avStopList = "auLvs"
+avVldbFile = "/home/buet/cds_work/claude/assura/INV_lvs/INV.sdb"

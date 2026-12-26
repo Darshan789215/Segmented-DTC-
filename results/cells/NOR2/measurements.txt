@@ -1,0 +1,3 @@
+Conditions: gpdk090 NN, VDD 1.0 V, 27 C, 2 fF load, tb_cells transient 20 ns
+DELAY NOR2  tpHL=27.1 tpLH=24.0 ps
+Function check: 38 samples, 0 errors

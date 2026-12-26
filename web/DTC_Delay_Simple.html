@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTC Code to Delay</title>
+<meta name="claude:search" content="Simple interactive page for a 10-bit digital-to-time converter: choose an input code and see how far the output rising edge is delayed from the reference clock REF_in.">
+<style>
+/* layout: code input, one big delay figure, then the two waveforms */
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#17202d;--soft:#5d697b;--line:#d6dce5;--ref:#17202d;--out:#0b8463;--hi:#1f5fbf;
+ --body:system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f141c;--panel:#18202c;--ink:#e7edf6;--soft:#98a5b9;--line:#2b3647;--ref:#e7edf6;--out:#3bcba2;--hi:#62a0ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f141c;--panel:#18202c;--ink:#e7edf6;--soft:#98a5b9;--line:#2b3647;--ref:#e7edf6;--out:#3bcba2;--hi:#62a0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:880px;margin:0 auto;padding:22px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:25px}
+p{margin:4px 0;color:var(--soft)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,input{font:inherit;color:inherit}
+button{background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:#fff}
+input[type=number]{width:110px;padding:6px 10px;font:600 24px var(--mono);background:transparent;border:1px solid var(--line);border-radius:7px}
+input[type=range]{width:100%;accent-color:var(--hi);margin:14px 0}
+.bits{display:flex;gap:4px;flex-wrap:wrap}
+.bits button{width:36px;height:42px;padding:0;font:600 18px var(--mono)}
+.big{font:600 clamp(34px,8vw,52px) var(--mono);color:var(--hi);font-variant-numeric:tabular-nums}
+.eq{font:15px var(--mono);overflow-x:auto;white-space:pre;color:var(--soft)}
+.scroll{overflow-x:auto} svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>DTC Code to Delay</h1>
+ <p>Choose a code from 0 to 1023. The output OUT is the clock REF_in with its rising edge moved later.</p>
+</header>
+
+<section>
+ <div class="row"><label for="num">Input code</label><input id="num" type="number" min="0" max="1023">
+  <button data-code="0">0</button><button data-code="100">100</button><button data-code="512">512</button><button data-code="1023">1023</button></div>
+ <input id="range" type="range" min="0" max="1023" aria-label="Input code slider">
+ <div class="bits" id="bits" aria-label="Input bits, D9 on the left"></div>
+</section>
+
+<section>
+ <p>OUT rises this long after REF_in</p>
+ <div class="big" id="delay"></div>
+ <div class="eq" id="eq"></div>
+ <div class="row" style="margin-top:12px"><button id="post" aria-pressed="true">After layout</button><button id="sch" aria-pressed="false">Before layout</button></div>
+</section>
+
+<section>
+ <div class="scroll"><svg id="wave" viewBox="0 0 860 250" role="img" aria-label="REF_in and OUT waveforms"></svg></div>
+ <p>One clock period is 25 ns (40 MHz). The faint dashed edge shows where OUT rises for code 0, so the green arrow beyond it is the part your code adds.</p>
+</section>
+</main>
+<script>
+const DATA = {"sch":{"tc":[1544.35,2187.902,2827.662,3467.458,4107.262,4747.061,5386.827,6026.617,6666.386,7306.164,7945.961,8585.724,9225.528,9865.285,10505.108,11144.902],"tf":[1544.35,1554.538,1564.709,1574.866,1585.027,1595.173,1605.31,1615.435,1625.56,1635.683,1645.778,1655.888,1665.975,1676.055,1686.134,1696.217,1706.275,1716.344,1726.393,1736.44,1746.487,1756.524,1766.548,1776.582,1786.596,1796.62,1806.634,1816.643,1826.645,1836.64,1846.646,1856.624,1866.608,1876.596,1886.572,1896.557,1906.523,1916.483,1926.456,1936.413,1946.362,1956.312,1966.269,1976.213,1986.156,1996.094,2006.02,2015.96,2025.892,2035.824,2045.746,2055.656,2065.589,2075.487,2085.409,2095.318,2105.227,2115.126,2125.028,2134.93,2144.823,2154.72,2164.616,2174.504],"off":6.49,"fall":[1218.6,86.0,1.0]},"post":{"tc":[2892.192,3532.04,4168.917,4805.832,5442.782,6079.711,6716.632,7353.532,7990.492,8627.394,9264.3,9901.233,10538.201,11175.078,11811.984,12448.922],"tf":[2892.192,2902.196,2912.196,2922.201,2932.195,2942.193,2952.188,2962.187,2972.164,2982.157,2992.147,3002.137,3012.122,3022.109,3032.094,3042.079,3052.029,3062.012,3071.992,3081.972,3091.947,3101.914,3111.89,3121.866,3131.826,3141.793,3151.764,3161.735,3171.703,3181.66,3191.633,3201.601,3211.591,3221.568,3231.523,3241.486,3251.447,3261.413,3271.372,3281.312,3291.27,3301.229,3311.174,3321.128,3331.076,3341.036,3350.974,3360.929,3370.832,3380.78,3390.734,3400.673,3410.61,3420.551,3430.496,3440.435,3450.359,3460.3,3470.236,3480.174,3490.105,3500.051,3509.976,3519.908],"off":105.67,"fall":[1749.7,81.63,0.85]}};
+const $ = id => document.getElementById(id);
+let code = 100, mode = 'post';
+const rise = c => { const t = DATA[mode]; return t.tc[c >> 6] + t.tf[c & 63] - t.tf[0] + t.off; };
+const fall = c => { const t = DATA[mode]; return t.fall[0] + t.fall[1] * (c >> 6) + t.fall[2] * (c & 63); };
+
+function render(){
+  const d = rise(code), z = rise(0), f = fall(code);
+  if (document.activeElement !== $('num')) $('num').value = code;
+  $('range').value = code;
+  document.querySelectorAll('#bits button').forEach(b => { const v = (code >> +b.dataset.b) & 1; b.textContent = v; b.setAttribute('aria-pressed', v === 1); });
+  $('delay').textContent = (d / 1000).toFixed(3) + ' ns';
+  $('eq').textContent = `delay = fixed offset + code × 10 ps\n      = ${(z/1000).toFixed(3)} ns + ${code} × 10 ps\n      = ${((z + code*10)/1000).toFixed(3)} ns ideal, ${(d/1000).toFixed(3)} ns simulated`;
+
+  const X = ps => 80 + ps / 25000 * 760;
+  const R = 12550;
+  const trace = (y, up, down, color) => `<path d="M${X(-800)} ${y}H${X(up)}V${y-46}H${X(down)}V${y}H${X(25000)}" fill="none" stroke="var(${color})" stroke-width="3"/>`;
+  let s = '';
+  for (let t = 0; t <= 25000; t += 5000) s += `<path d="M${X(t)} 20V218" stroke="var(--line)"/><text x="${X(t)}" y="240" text-anchor="middle" font-size="13" fill="var(--soft)">${t/1000} ns</text>`;
+  s += `<text x="4" y="64" font-size="15" fill="var(--ref)">REF_in</text><text x="4" y="184" font-size="15" fill="var(--out)">OUT</text>`;
+  s += trace(80, 0, R, '--ref') + trace(200, d, R + f, '--out');
+  s += `<path d="M${X(z)} 200V154" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s += `<path d="M${X(0)} 34V210M${X(d)} 108V200" stroke="var(--hi)" stroke-dasharray="3 3"/>`;
+  s += `<path d="M${X(0)} 116H${X(d)}" stroke="var(--hi)" stroke-width="2"/><path d="M${X(0)} 116l9 -5v10zM${X(d)} 116l-9 -5v10z" fill="var(--hi)"/>`;
+  s += `<text x="${(X(0)+X(d))/2}" y="106" text-anchor="middle" font-size="14" font-weight="600" fill="var(--hi)">delay ${(d/1000).toFixed(2)} ns</text>`;
+  if (d - z > 300) s += `<path d="M${X(z)} 140H${X(d)}" stroke="var(--out)" stroke-width="2"/><path d="M${X(d)} 140l-8 -4v8z" fill="var(--out)"/><text x="${(X(z)+X(d))/2}" y="134" text-anchor="middle" font-size="12" fill="var(--out)">from code</text>`;
+  $('wave').innerHTML = s;
+}
+function set(v){ code = Math.max(0, Math.min(1023, Math.round(+v) || 0)); render(); }
+$('bits').innerHTML = [9,8,7,6,5,4,3,2,1,0].map(b => `<button data-b="${b}" aria-label="Bit D${b}" title="D${b}"></button>`).join('');
+$('bits').onclick = e => { if (e.target.dataset.b !== undefined) set(code ^ (1 << +e.target.dataset.b)); };
+$('num').oninput = e => { if (e.target.value !== '') set(e.target.value); };
+$('range').oninput = e => set(e.target.value);
+document.querySelectorAll('[data-code]').forEach(b => b.onclick = () => { $('num').blur(); set(b.dataset.code); });
+['post','sch'].forEach(m => $(m).onclick = () => { mode = m; $('post').setAttribute('aria-pressed', m === 'post'); $('sch').setAttribute('aria-pressed', m === 'sch'); render(); });
+render();
+</script>
+</body>
+</html>

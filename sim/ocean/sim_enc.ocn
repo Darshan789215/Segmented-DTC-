@@ -1,0 +1,73 @@
+;; sim_enc.ocn -- encoder check against a behavioural model (NN, 1.0 V, 27 C)
+;; 60 code updates: DEM on for the first 40, off for the last 20
+simulator( 'spectre )
+design( "DTC_lib" "tb_ENC" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "1510n" ?errpreset "moderate" )
+temp( 27 )
+run()
+selectResult( 'tran )
+
+weak = 0
+procedure( bitAt(sig tt)
+  let( (x) x = value(v(sig) tt)
+    when( x > 0.1 && x < 0.9  weak = weak + 1)
+    if( x > 0.5 1 0)))
+procedure( busAt(name lo hi tt)
+  let( ((s 0))
+    for( i lo hi  s = s + bitAt(sprintf(nil "/%s<%d>" name i) tt) * expt(2 i - lo))
+    s))
+procedure( nCross(sig)
+  let( (r)
+    r = cross(v(sig) 0.5 0 "either")
+    cond( (null(r) 0) (listp(r) length(r)) (drIsWaveform(r) drVectorLength(drGetWaveformXVec(r))) (t 1))))
+
+NCYC = 60
+declare( prev[15])  declare( expTog[15])  declare( useOn[15])  declare( useOff[15])  declare( seenN[16])
+for( i 0 14  prev[i] = 0  expTog[i] = 0  useOn[i] = 0  useOff[i] = 0)
+for( i 0 15  seenN[i] = 0)
+Pm = 0  eSel = 0  eFine = 0  ePtr = 0  nOn = 0  nOff = 0
+for( k 0 NCYC-1
+  te  = 12.5n + k*25n
+  N   = busAt("d" 6 9 te - 1n)
+  Fv  = busAt("d" 0 5 te - 1n)
+  dem = bitAt("/dem" te - 1n)
+  Pe  = if( dem == 1 Pm 0)
+  seenN[N] = seenN[N] + 1
+  if( dem == 1 nOn = nOn + 1 nOff = nOff + 1)
+  for( i 0 14
+    ex  = if( mod(i - Pe + 15 15) < N 1 0)
+    got = bitAt(sprintf(nil "/sel<%d>" i) te + 5n)
+    when( ex != got  eSel = eSel + 1
+      printf("SELERR cycle=%d i=%d N=%d P=%d exp=%d got=%d\n" k i N Pe ex got))
+    when( ex != prev[i]  expTog[i] = expTog[i] + 1)
+    prev[i] = ex
+    when( got == 1  if( dem == 1 useOn[i] = useOn[i] + 1 useOff[i] = useOff[i] + 1)))
+  when( busAt("f" 0 5 te + 5n) != Fv  eFine = eFine + 1)
+  Pm = mod(Pm + N 15)
+  Pg = busAt("p" 0 3 te + 5n)
+  when( Pg != Pm  ePtr = ePtr + 1  printf("PTRERR cycle=%d N=%d exp=%d got=%d\n" k N Pm Pg)))
+
+;; glitch check: number of VDD/2 crossings of each SEL line must equal the number of
+;; intended changes -- any extra crossing would be a glitch
+eGl = 0  totTog = 0
+for( i 0 14
+  nc = nCross(sprintf(nil "/sel<%d>" i))
+  totTog = totTog + expTog[i]
+  when( nc != expTog[i]  eGl = eGl + 1
+    printf("GLITCH sel<%d> crossings=%d expected=%d\n" i nc expTog[i])))
+
+printf("ENC cycles=%d (dem_on=%d dem_off=%d) sel_err=%d fine_err=%d ptr_err=%d weak_levels=%d\n"
+       NCYC nOn nOff eSel eFine ePtr weak)
+printf("GLITCHCHK lines_with_extra_crossings=%d total_intended_transitions=%d\n" eGl totTog)
+printf("CODES_SEEN")  for( i 0 15 printf(" %d:%d" i seenN[i]))  printf("\n")
+printf("USE_DEM_ON ")  for( i 0 14 printf(" %d" useOn[i]))   printf("\n")
+printf("USE_DEM_OFF")  for( i 0 14 printf(" %d" useOff[i]))  printf("\n")
+tq = cross(v("/clk") 0.5 3 "rising")
+printf("DELAY clk->SEL (first change after 3rd edge, sel<0>) = %.1f ps\n"
+       (cross(clip(v("/sel<0>") tq 1510n) 0.5 1 "either") - tq) * 1e12)
+printf("POWER avg supply = %.2f uW (40 MHz update, unloaded outputs)\n"
+       -1e6 * average(clip(i("/V0/PLUS") 10n 1510n)))
+printf("SIM_DONE\n")
+exit()

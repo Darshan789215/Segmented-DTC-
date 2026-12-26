@@ -1,0 +1,5 @@
+Schematic                     | Layout                     | Status
+-------------------------------------------------------------------------------
+NAND2 schematic DTC_lib       | NAND2 layout DTC_lib       | matched        
+
+Schematic and Layout Match

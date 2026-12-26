@@ -1,0 +1,13 @@
+avParameters(
+  ?inputLayout ( "df2" "DTC_lib" )
+  ?cellName "INV"
+  ?viewName "layout"
+  ?rulesFile "/home/buet/cadence/gpdk090_v4.6/assura/drc.rul"
+  ?runName "INV_drc"
+  ?workingDirectory "/home/buet/cds_work/claude/assura/INV_drc"
+  ?flagNon45 t
+  ?flagOffGrid .005
+  ?userUnits "micron"
+  ?overwrite t
+  ?avrpt t
+)

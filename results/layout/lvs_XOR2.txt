@@ -1,0 +1,5 @@
+Schematic                     | Layout                     | Status
+-------------------------------------------------------------------------------
+XOR2 schematic DTC_lib        | XOR2 layout DTC_lib        | matched        
+
+Schematic and Layout Match

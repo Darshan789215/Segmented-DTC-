@@ -1,0 +1,8 @@
+printf("A0\n")
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+printf("A1\n")
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+printf("A2\n")
+printf("COARSE 1 %.3f\n" meas(1 0))
+printf("A3\n")
+exit()

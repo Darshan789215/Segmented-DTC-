@@ -1,0 +1,8 @@
+simulator( 'spectre )
+design( "DTC_lib" "tb_CORE" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+printf("T0 %s\n" getCurrentTime())
+printf("NL %L\n" errset(createNetlist(?recreateAll t ?display nil)))
+printf("T1 %s\n" getCurrentTime())
+exit()

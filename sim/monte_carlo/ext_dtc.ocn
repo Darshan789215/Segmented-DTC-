@@ -1,0 +1,14 @@
+;; ext_dtc.ocn -- complete DTC with mismatch: per-cycle output delay and pointer value
+;; bus signals are stored with escaped names (p\<0\>), so the SKILL strings carry "\\<"
+procedure( one(x) if( drIsWaveform(x) drGetElem(drGetWaveformYVec(x) 0) x))
+procedure( bitAt(sig tt) if( one(value(v(sig) tt)) > 0.5 1 0))
+openResults("/home/buet/cds_work/claude/mm/psf_dtc")
+selectResult('tran)
+for( k 0 37
+  tr = 1.025n + k*25n
+  to = one(cross(clip(v("out") tr tr + 20n) 0.5 1 "rising"))
+  ts = tr + 0.5n
+  pv = bitAt("p\\<0\\>" ts) + 2*bitAt("p\\<1\\>" ts) + 4*bitAt("p\\<2\\>" ts) + 8*bitAt("p\\<3\\>" ts)
+  printf("CYC %d %.3f %d\n" k (to - tr)*1e12 pv))
+printf("EXT_DONE\n")
+exit()

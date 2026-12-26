@@ -1,0 +1,56 @@
+;; ana_post_dtc.ocn -- post-layout complete DTC (whole DTC extracted): per-cycle delay vs the
+;; post-layout DTC_CORE delay table (results/layout/post_layout_core_delays.txt), offset removed
+openResults("/home/buet/simulation/tb_DTC/spectre/schematic")
+selectResult( 'tran )
+;; delay table from the bank characterisation (results/bank/simulated_delays.txt), in ps
+tc = list(2892.192 3532.040 4168.917 4805.832 5442.782 6079.711 6716.632 7353.532 7990.492 8627.394 9264.300 9901.233 10538.201 11175.078 11811.984 12448.922)
+tf = list(2892.192 2902.196 2912.196 2922.201 2932.195 2942.193 2952.188 2962.187 2972.164 2982.157 2992.147 3002.137 3012.122 3022.109 3032.094 3042.079 3052.029 3062.012 3071.992 3081.972 3091.947 3101.914 3111.890 3121.866 3131.826 3141.793 3151.764 3161.735 3171.703 3181.660 3191.633 3201.601 3211.591 3221.568 3231.523 3241.486 3251.447 3261.413 3271.372 3281.312 3291.270 3301.229 3311.174 3321.128 3331.076 3341.036 3350.974 3360.929 3370.832 3380.780 3390.734 3400.673 3410.610 3420.551 3430.496 3440.435 3450.359 3460.300 3470.236 3480.174 3490.105 3500.051 3509.976 3519.908)
+procedure( bitAt(sig tt) if( value(v(sig) tt) > 0.5 1 0))
+procedure( busAt(name lo hi tt)
+  let( ((s 0))
+    for( i lo hi  s = s + bitAt(sprintf(nil "/%s<%d>" name i) tt) * expt(2 i - lo))
+    s))
+procedure( nCross(sig edge)
+  let( (r)
+    r = cross(v(sig) 0.5 0 edge)
+    cond( (null(r) 0) (listp(r) length(r)) (drIsWaveform(r) drVectorLength(drGetWaveformXVec(r))) (t 1))))
+NCYC = 40
+fmax = 0.0  wmin = 1.0  errs = nil  dems = nil  rows = nil
+for( k 0 NCYC-1
+  tr = 1.025n + k*25n
+  if( k == 0 then N = 0  Fv = 0
+    else N = busAt("d" 6 9 tr - 8n)  Fv = busAt("d" 0 5 tr - 8n))
+  dem = bitAt("/dem" tr - 8n)
+  ex  = nth(N tc) + nth(Fv tf) - nth(0 tf)
+  to  = cross(v("/out") 0.5 k+1 "rising")
+  tfl = cross(v("/out") 0.5 k+1 "falling")
+  got = (to - tr) * 1e12
+  errs = cons(got - ex errs)  dems = cons(dem dems)
+  rows = cons(list(k N*64+Fv N Fv dem busAt("p" 0 3 tr + 0.5n) ex got) rows)
+  when( tfl - (tr + 12.55n) > fmax  fmax = tfl - (tr + 12.55n))
+  when( tfl - to < wmin  wmin = tfl - to))
+errs = reverse(errs)  dems = reverse(dems)  rows = reverse(rows)
+;; the complete DTC has a slightly different fixed offset than the bank alone (extra load on OUT,
+;; real flip-flops driving the controls); remove the mean so only code-dependent error remains
+off = apply('plus errs) / NCYC
+eOn = 0.0  eOff = 0.0
+for( k 0 NCYC-1
+  r = nth(k rows)  er = nth(k errs) - off
+  when( nth(k dems) == 1 && abs(er) > eOn   eOn = abs(er))
+  when( nth(k dems) == 0 && abs(er) > eOff  eOff = abs(er))
+  printf("CYC %2d code=%4d coarse=%2d fine=%2d dem=%d ptr=%2d table=%9.2f measured=%9.2f err=%6.2f ps
+"
+         nth(0 r) nth(1 r) nth(2 r) nth(3 r) nth(4 r) nth(5 r) nth(6 r) nth(7 r) er))
+printf("DTCOFF fixed offset difference to bank table = %.2f ps
+" off)
+printf("DTC cycles=%d out_rising_edges=%d out_falling_edges=%d
+" NCYC nCross("/out" "rising") nCross("/out" "falling"))
+printf("DTCERR max_abs_err (offset removed) dem_on=%.2f ps dem_off=%.2f ps
+" eOn eOff)
+printf("DTCFALL max falling-edge delay=%.1f ps  min output pulse width=%.1f ps
+" fmax*1e12 wmin*1e12)
+printf("POWER avg supply = %.2f uW
+" -1e6 * average(clip(i("/V0/PLUS") 1n 1001n)))
+printf("SIM_DONE
+")
+exit()

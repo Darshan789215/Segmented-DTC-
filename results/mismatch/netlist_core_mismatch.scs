@@ -1,0 +1,261 @@
+// Generated for: spectre
+// Generated on: Nov 12 15:54:25 2026
+// Design library name: DTC_lib
+// Design cell name: tb_CORE
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters B5=0 B4=0 B3=0 B2=0 B1=0 B0=0 S14=0 S13=0 S12=0 S11=0 S10=0 \
+    S9=0 S8=0 S7=0 S6=0 S5=0 S4=0 S3=0 S2=0 S1=0 S0=0 VDD=1.0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+
+// Library name: DTC_lib
+// Cell name: SKN
+// View name: schematic
+subckt SKN IN OUT VDD VSS
+    MP0 (OUT IN VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (OUT IN VSS VSS) gpdk090_nmos1v w=(120n) l=400n as=6.96e-14 \
+        ad=6.96e-14 ps=1.16e-06 pd=1.16e-06 m=(1)*(1) simM=(1)*(1)
+ends SKN
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: MCAP
+// View name: schematic
+subckt MCAP A VDD VSS
+    MP0 (VDD A VDD VDD) gpdk090_pmos1v w=(336.7n) l=500n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    MN0 (VSS A VSS VSS) gpdk090_nmos1v w=(336.7n) l=500n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends MCAP
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: SKP
+// View name: schematic
+subckt SKP IN OUT VDD VSS
+    MP0 (OUT IN VDD VDD) gpdk090_pmos1v w=(240n) l=400n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (OUT IN VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends SKP
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: DEL
+// View name: schematic
+subckt DEL IN OUT VDD VSS
+    I0 (IN n1 VDD VSS) SKN
+    C1 (OUT VDD VSS) MCAP
+    C0 (n1 VDD VSS) MCAP
+    I1 (n1 OUT VDD VSS) SKP
+ends DEL
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: INV
+// View name: schematic
+subckt INV IN OUT VDD VSS
+    MP0 (OUT IN VDD VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (OUT IN VSS VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends INV
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: TG
+// View name: schematic
+subckt TG A B C CB VDD VSS
+    MP0 (A CB B VDD) gpdk090_pmos1v w=(480n) l=100n as=2.784e-13 \
+        ad=2.784e-13 ps=1.52e-06 pd=1.52e-06 m=(1)*(1) simM=(1)*(1)
+    MN0 (A C B VSS) gpdk090_nmos1v w=(240n) l=100n as=1.392e-13 \
+        ad=1.392e-13 ps=1.28e-06 pd=1.28e-06 m=(1)*(1) simM=(1)*(1)
+ends TG
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: MUX2
+// View name: schematic
+subckt MUX2 D0 D1 S VDD VSS Y
+    IB1 (xb Y VDD VSS) INV
+    IB0 (x xb VDD VSS) INV
+    ISB (S sb VDD VSS) INV
+    TG1 (D1 x S sb VDD VSS) TG
+    TG0 (D0 x sb S VDD VSS) TG
+ends MUX2
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: CUNIT
+// View name: schematic
+subckt CUNIT IN OUT SEL VDD VSS
+    X0 (IN d VDD VSS) DEL
+    M0 (IN d SEL VDD VSS OUT) MUX2
+ends CUNIT
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: CBANK
+// View name: schematic
+subckt CBANK IN OUT SEL\<14\> SEL\<13\> SEL\<12\> SEL\<11\> SEL\<10\> \
+        SEL\<9\> SEL\<8\> SEL\<7\> SEL\<6\> SEL\<5\> SEL\<4\> SEL\<3\> \
+        SEL\<2\> SEL\<1\> SEL\<0\> VDD VSS
+    UD1 (n\<15\> OUT VSS VDD VSS) CUNIT
+    U14 (n\<14\> n\<15\> SEL\<14\> VDD VSS) CUNIT
+    U13 (n\<13\> n\<14\> SEL\<13\> VDD VSS) CUNIT
+    U12 (n\<12\> n\<13\> SEL\<12\> VDD VSS) CUNIT
+    U11 (n\<11\> n\<12\> SEL\<11\> VDD VSS) CUNIT
+    U10 (n\<10\> n\<11\> SEL\<10\> VDD VSS) CUNIT
+    U9 (n\<9\> n\<10\> SEL\<9\> VDD VSS) CUNIT
+    U8 (n\<8\> n\<9\> SEL\<8\> VDD VSS) CUNIT
+    U7 (n\<7\> n\<8\> SEL\<7\> VDD VSS) CUNIT
+    U6 (n\<6\> n\<7\> SEL\<6\> VDD VSS) CUNIT
+    U5 (n\<5\> n\<6\> SEL\<5\> VDD VSS) CUNIT
+    U4 (n\<4\> n\<5\> SEL\<4\> VDD VSS) CUNIT
+    U3 (n\<3\> n\<4\> SEL\<3\> VDD VSS) CUNIT
+    U2 (n\<2\> n\<3\> SEL\<2\> VDD VSS) CUNIT
+    U1 (n\<1\> n\<2\> SEL\<1\> VDD VSS) CUNIT
+    U0 (n\<0\> n\<1\> SEL\<0\> VDD VSS) CUNIT
+    UD0 (na n\<0\> VSS VDD VSS) CUNIT
+    UDA (IN na VSS VDD VSS) CUNIT
+ends CBANK
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: FUNIT
+// View name: schematic
+subckt FUNIT A C VDD VSS
+    IC (C cb VDD VSS) INV
+    MV (cb A cb VSS) gpdk090_nmos1v w=(164.5n) l=200n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends FUNIT
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: FBANK
+// View name: schematic
+subckt FBANK F\<5\> F\<4\> F\<3\> F\<2\> F\<1\> F\<0\> IN OUT VDD VSS
+    IO2 (yb OUT VDD VSS) INV
+    IO1 (y yb VDD VSS) INV
+    IO (X y VDD VSS) INV
+    IB (a b VDD VSS) INV
+    IA (IN a VDD VSS) INV
+    IW (b X VDD VSS) SKN
+    U5_31 (X F\<5\> VDD VSS) FUNIT
+    U5_30 (X F\<5\> VDD VSS) FUNIT
+    U5_29 (X F\<5\> VDD VSS) FUNIT
+    U5_28 (X F\<5\> VDD VSS) FUNIT
+    U5_27 (X F\<5\> VDD VSS) FUNIT
+    U5_26 (X F\<5\> VDD VSS) FUNIT
+    U5_25 (X F\<5\> VDD VSS) FUNIT
+    U5_24 (X F\<5\> VDD VSS) FUNIT
+    U5_23 (X F\<5\> VDD VSS) FUNIT
+    U5_22 (X F\<5\> VDD VSS) FUNIT
+    U5_21 (X F\<5\> VDD VSS) FUNIT
+    U5_20 (X F\<5\> VDD VSS) FUNIT
+    U5_19 (X F\<5\> VDD VSS) FUNIT
+    U5_18 (X F\<5\> VDD VSS) FUNIT
+    U5_17 (X F\<5\> VDD VSS) FUNIT
+    U5_16 (X F\<5\> VDD VSS) FUNIT
+    U5_15 (X F\<5\> VDD VSS) FUNIT
+    U5_14 (X F\<5\> VDD VSS) FUNIT
+    U5_13 (X F\<5\> VDD VSS) FUNIT
+    U5_12 (X F\<5\> VDD VSS) FUNIT
+    U5_11 (X F\<5\> VDD VSS) FUNIT
+    U5_10 (X F\<5\> VDD VSS) FUNIT
+    U5_9 (X F\<5\> VDD VSS) FUNIT
+    U5_8 (X F\<5\> VDD VSS) FUNIT
+    U5_7 (X F\<5\> VDD VSS) FUNIT
+    U5_6 (X F\<5\> VDD VSS) FUNIT
+    U5_5 (X F\<5\> VDD VSS) FUNIT
+    U5_4 (X F\<5\> VDD VSS) FUNIT
+    U5_3 (X F\<5\> VDD VSS) FUNIT
+    U5_2 (X F\<5\> VDD VSS) FUNIT
+    U5_1 (X F\<5\> VDD VSS) FUNIT
+    U5_0 (X F\<5\> VDD VSS) FUNIT
+    U4_15 (X F\<4\> VDD VSS) FUNIT
+    U4_14 (X F\<4\> VDD VSS) FUNIT
+    U4_13 (X F\<4\> VDD VSS) FUNIT
+    U4_12 (X F\<4\> VDD VSS) FUNIT
+    U4_11 (X F\<4\> VDD VSS) FUNIT
+    U4_10 (X F\<4\> VDD VSS) FUNIT
+    U4_9 (X F\<4\> VDD VSS) FUNIT
+    U4_8 (X F\<4\> VDD VSS) FUNIT
+    U4_7 (X F\<4\> VDD VSS) FUNIT
+    U4_6 (X F\<4\> VDD VSS) FUNIT
+    U4_5 (X F\<4\> VDD VSS) FUNIT
+    U4_4 (X F\<4\> VDD VSS) FUNIT
+    U4_3 (X F\<4\> VDD VSS) FUNIT
+    U4_2 (X F\<4\> VDD VSS) FUNIT
+    U4_1 (X F\<4\> VDD VSS) FUNIT
+    U4_0 (X F\<4\> VDD VSS) FUNIT
+    U3_7 (X F\<3\> VDD VSS) FUNIT
+    U3_6 (X F\<3\> VDD VSS) FUNIT
+    U3_5 (X F\<3\> VDD VSS) FUNIT
+    U3_4 (X F\<3\> VDD VSS) FUNIT
+    U3_3 (X F\<3\> VDD VSS) FUNIT
+    U3_2 (X F\<3\> VDD VSS) FUNIT
+    U3_1 (X F\<3\> VDD VSS) FUNIT
+    U3_0 (X F\<3\> VDD VSS) FUNIT
+    U2_3 (X F\<2\> VDD VSS) FUNIT
+    U2_2 (X F\<2\> VDD VSS) FUNIT
+    U2_1 (X F\<2\> VDD VSS) FUNIT
+    U2_0 (X F\<2\> VDD VSS) FUNIT
+    U1_1 (X F\<1\> VDD VSS) FUNIT
+    U1_0 (X F\<1\> VDD VSS) FUNIT
+    U0_0 (X F\<0\> VDD VSS) FUNIT
+ends FBANK
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: DTC_CORE
+// View name: schematic
+subckt DTC_CORE F\<5\> F\<4\> F\<3\> F\<2\> F\<1\> F\<0\> IN OUT SEL\<14\> \
+        SEL\<13\> SEL\<12\> SEL\<11\> SEL\<10\> SEL\<9\> SEL\<8\> SEL\<7\> \
+        SEL\<6\> SEL\<5\> SEL\<4\> SEL\<3\> SEL\<2\> SEL\<1\> SEL\<0\> VDD \
+        VSS
+    XC (IN mid SEL\<14\> SEL\<13\> SEL\<12\> SEL\<11\> SEL\<10\> SEL\<9\> \
+        SEL\<8\> SEL\<7\> SEL\<6\> SEL\<5\> SEL\<4\> SEL\<3\> SEL\<2\> \
+        SEL\<1\> SEL\<0\> VDD VSS) CBANK
+    XF (F\<5\> F\<4\> F\<3\> F\<2\> F\<1\> F\<0\> mid OUT VDD VSS) FBANK
+ends DTC_CORE
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: tb_CORE
+// View name: schematic
+VB0 (f\<0\> 0) vsource dc=0 type=dc
+VB1 (f\<1\> 0) vsource dc=0 type=dc
+VB2 (f\<2\> 0) vsource dc=0 type=dc
+VB3 (f\<3\> 0) vsource dc=0 type=dc
+VB4 (f\<4\> 0) vsource dc=0 type=dc
+VB5 (f\<5\> 0) vsource dc=0 type=dc
+VS0 (sel\<0\> 0) vsource type=pwl wave=[ 0 0 6.400n 0 6.450n 1 12.400n 1 12.450n 0 96.400n 0 96.450n 1 ]
+VS1 (sel\<1\> 0) vsource type=pwl wave=[ 0 0 12.400n 0 12.450n 1 18.400n 1 18.450n 0 96.400n 0 96.450n 1 ]
+VS2 (sel\<2\> 0) vsource type=pwl wave=[ 0 0 18.400n 0 18.450n 1 24.400n 1 24.450n 0 96.400n 0 96.450n 1 ]
+VS3 (sel\<3\> 0) vsource type=pwl wave=[ 0 0 24.400n 0 24.450n 1 30.400n 1 30.450n 0 96.400n 0 96.450n 1 ]
+VS4 (sel\<4\> 0) vsource type=pwl wave=[ 0 0 30.400n 0 30.450n 1 36.400n 1 36.450n 0 96.400n 0 96.450n 1 ]
+VS5 (sel\<5\> 0) vsource type=pwl wave=[ 0 0 36.400n 0 36.450n 1 42.400n 1 42.450n 0 96.400n 0 96.450n 1 ]
+VS6 (sel\<6\> 0) vsource type=pwl wave=[ 0 0 42.400n 0 42.450n 1 48.400n 1 48.450n 0 96.400n 0 96.450n 1 ]
+VS7 (sel\<7\> 0) vsource type=pwl wave=[ 0 0 48.400n 0 48.450n 1 54.400n 1 54.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS8 (sel\<8\> 0) vsource type=pwl wave=[ 0 0 54.400n 0 54.450n 1 60.400n 1 60.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS9 (sel\<9\> 0) vsource type=pwl wave=[ 0 0 60.400n 0 60.450n 1 66.400n 1 66.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS10 (sel\<10\> 0) vsource type=pwl wave=[ 0 0 66.400n 0 66.450n 1 72.400n 1 72.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS11 (sel\<11\> 0) vsource type=pwl wave=[ 0 0 72.400n 0 72.450n 1 78.400n 1 78.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS12 (sel\<12\> 0) vsource type=pwl wave=[ 0 0 78.400n 0 78.450n 1 84.400n 1 84.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS13 (sel\<13\> 0) vsource type=pwl wave=[ 0 0 84.400n 0 84.450n 1 90.400n 1 90.450n 0 96.400n 0 96.450n 1 126.400n 1 126.450n 0 ]
+VS14 (sel\<14\> 0) vsource type=pwl wave=[ 0 0 90.400n 0 90.450n 1 126.400n 1 126.450n 0 ]
+V0 (vdd 0) vsource dc=VDD type=dc
+VIN (in 0) vsource type=pwl wave=[ 0 0 1.000n 0 1.050n VDD 4.000n VDD 4.050n 0 7.000n 0 7.050n VDD 10.000n VDD 10.050n 0 13.000n 0 13.050n VDD 16.000n VDD 16.050n 0 19.000n 0 19.050n VDD 22.000n VDD 22.050n 0 25.000n 0 25.050n VDD 28.000n VDD 28.050n 0 31.000n 0 31.050n VDD 34.000n VDD 34.050n 0 37.000n 0 37.050n VDD 40.000n VDD 40.050n 0 43.000n 0 43.050n VDD 46.000n VDD 46.050n 0 49.000n 0 49.050n VDD 52.000n VDD 52.050n 0 55.000n 0 55.050n VDD 58.000n VDD 58.050n 0 61.000n 0 61.050n VDD 64.000n VDD 64.050n 0 67.000n 0 67.050n VDD 70.000n VDD 70.050n 0 73.000n 0 73.050n VDD 76.000n VDD 76.050n 0 79.000n 0 79.050n VDD 82.000n VDD 82.050n 0 85.000n 0 85.050n VDD 88.000n VDD 88.050n 0 91.000n 0 91.050n VDD 94.000n VDD 94.050n 0 97.000n 0 97.050n VDD 110.000n VDD 110.050n 0 127.000n 0 127.050n VDD 140.000n VDD 140.050n 0 ]
+XD (f\<5\> f\<4\> f\<3\> f\<2\> f\<1\> f\<0\> in out sel\<14\> sel\<13\> \
+        sel\<12\> sel\<11\> sel\<10\> sel\<9\> sel\<8\> sel\<7\> sel\<6\> \
+        sel\<5\> sel\<4\> sel\<3\> sel\<2\> sel\<1\> sel\<0\> vdd 0) DTC_CORE
+CL (out 0) capacitor c=5f
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 tnom=27 gmin=1e-12 maxnotes=5 maxwarns=5
+mc montecarlo numruns=1 firstrun=@RUN@ seed=20261127 variations=mismatch donominal=no savefamilyplots=yes {
+  tr tran stop=150n errpreset=conservative
+}
+save out in
+saveOptions options save=selected

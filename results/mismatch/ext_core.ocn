@@ -1,0 +1,15 @@
+;; ext_core.ocn -- read one mismatch chip (psf dir in env MMDIR) and print the output
+;; rising-edge delay for each of the 18 reference edges (see gen_mm_core.py for the edge times)
+procedure( one(x) if( drIsWaveform(x) drGetElem(drGetWaveformYVec(x) 0) x))
+d = getShellEnvVar("MMDIR")
+openResults(d)
+selectResult('tran)
+rises = list(1n 7n 13n 19n 25n 31n 37n 43n 49n 55n 61n 67n 73n 79n 85n 91n 97n 127n)
+wins  = list(5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 5.5n 29n 22.9n)
+printf("ROW %s" getShellEnvVar("MMRUN"))
+for( p 0 17
+  tr = nth(p rises) + 0.025n
+  to = one(cross(clip(v("out") tr tr + nth(p wins)) 0.5 1 "rising"))
+  printf(" %.3f" (to - tr)*1e12))
+printf("\nEXT_DONE\n")
+exit()

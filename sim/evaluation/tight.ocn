@@ -1,0 +1,12 @@
+openResults("/home/buet/cds_work/claude/eval/psf_tight")
+selectResult('tran)
+procedure( one(x) if( drIsWaveform(x) drGetElem(drGetWaveformYVec(x) 0) x))
+for( k 0 1
+  r  = one(cross(v("out") 0.5 k+1 "rising"))
+  f  = one(cross(v("out") 0.5 k+1 "falling"))
+  rr = one(cross(v("ref") 0.5 k+1 "rising"))
+  rf = one(cross(v("ref") 0.5 k+1 "falling"))
+  printf("TIGHT %d rise_delay_ps %.3f fall_delay_ps %.3f\n" k (r-rr)*1e12 (f-rf)*1e12))
+printf("LEVELS vmax %.4f vmin %.4f\n" ymax(clip(v("out") 1n 130n)) ymin(clip(v("out") 1n 130n)))
+printf("EDGES rising %d falling %d\n" length(cross(v("out") 0.5 0 "rising")) length(cross(v("out") 0.5 0 "falling")))
+exit()

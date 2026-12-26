@@ -1,0 +1,15 @@
+;; sim_postF.ocn -- full post-layout characterisation, part given by env PART (1, 2 or 3)
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+part = getShellEnvVar("PART")
+when( part == "1"
+  createNetlist(?recreateAll t ?display nil)
+  for( n 0 15  printf("COARSE %d %.3f\n" n meas(n 0)))
+  for( f 1 12  printf("FINE %d %.3f\n" f meas(0 f))))
+when( part == "2"  for( f 13 38  printf("FINE %d %.3f\n" f meas(0 f))))
+when( part == "3"
+  for( f 39 63  printf("FINE %d %.3f\n" f meas(0 f)))
+  foreach( p list(list(15 63) list(7 32) list(8 31) list(3 45) list(12 10))
+    printf("CROSS %d %d %.3f\n" car(p) cadr(p) meas(car(p) cadr(p)))))
+printf("SIM_DONE\n")
+exit()

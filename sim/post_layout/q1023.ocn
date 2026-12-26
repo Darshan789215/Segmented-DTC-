@@ -1,0 +1,7 @@
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+createNetlist(?recreateAll t ?display nil)
+analysis( 'tran ?stop "22n" ?errpreset "conservative" )
+d0 = meas(0 0)
+d1 = meas(15 63)
+printf("Q d0=%.2f d1023=%.2f\n" d0 d1)
+exit()

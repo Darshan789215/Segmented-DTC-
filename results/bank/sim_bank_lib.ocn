@@ -1,0 +1,16 @@
+;; common set-up for the delay-bank runs
+simulator( 'spectre )
+design( "DTC_lib" "tb_CORE" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "16n" ?errpreset "conservative" )
+temp( 27 )
+;; delay (ps) of the rising edge for NC selected coarse cells and fine code FC
+procedure( meas(NC FC)
+  let( (d)
+    for( i 0 14 desVar( sprintf(nil "S%d" i) if(i < NC 1 0)))
+    for( i 0 5  desVar( sprintf(nil "B%d" i) mod(FC / expt(2 i) 2)))
+    run()
+    selectResult( 'tran )
+    d = cross(v("/out") 0.5 1 "rising") - cross(v("/in") 0.5 1 "rising")
+    d * 1e12))

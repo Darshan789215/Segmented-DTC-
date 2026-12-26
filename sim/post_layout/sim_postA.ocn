@@ -1,0 +1,5 @@
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+foreach( n list(0 1 2 4 7 8 11 14 15)  printf("COARSE %d %.3f\n" n meas(n 0)))
+printf("SIM_DONE\n")
+exit()

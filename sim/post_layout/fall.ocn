@@ -1,0 +1,13 @@
+openResults("/home/buet/simulation/tb_DTC/spectre/schematic")
+selectResult( 'tran )
+procedure( bitAt(sig tt) if( value(v(sig) tt) > 0.5 1 0))
+for( k 0 39
+  tr = 1.025n + k*25n
+  code = 0
+  when( k > 0 for( i 0 9 code = code + bitAt(sprintf(nil "/d<%d>" i) tr - 8n) * expt(2 i)))
+  r = cross(v("/out") 0.5 k+1 "rising")
+  f = cross(v("/out") 0.5 k+1 "falling")
+  inr = cross(v("/ref") 0.5 k+1 "rising")
+  inf = cross(v("/ref") 0.5 k+1 "falling")
+  printf("FALL %d %d %.2f %.2f\n" k code (r-inr)*1e12 (f-inf)*1e12))
+exit()

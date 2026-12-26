@@ -1,0 +1,18 @@
+CYC 0 code 0 ptr 0 rise_ps 2990.66 fall_ps 1736.31 width_ps 11295.6 period_ns -
+CYC 1 code 200 ptr 3 rise_ps 4987.06 fall_ps 1994.29 width_ps 9557.2 period_ns 26.9964
+CYC 2 code 200 ptr 6 rise_ps 4987.03 fall_ps 1994.25 width_ps 9557.2 period_ns 25.0000
+CYC 3 code 200 ptr 9 rise_ps 4986.92 fall_ps 1994.24 width_ps 9557.3 period_ns 24.9999
+CYC 4 code 200 ptr 12 rise_ps 4986.90 fall_ps 1994.31 width_ps 9557.4 period_ns 25.0000
+CYC 5 code 200 ptr 0 rise_ps 4987.02 fall_ps 1994.28 width_ps 9557.3 period_ns 25.0001
+CYC 6 code 600 ptr 9 rise_ps 8972.75 fall_ps 2509.62 width_ps 6086.9 period_ns 28.9857
+CYC 7 code 600 ptr 3 rise_ps 8975.41 fall_ps 2509.54 width_ps 6084.1 period_ns 25.0027
+CYC 8 code 600 ptr 12 rise_ps 8972.67 fall_ps 2509.71 width_ps 6087.0 period_ns 24.9973
+CYC 9 code 600 ptr 6 rise_ps 8975.48 fall_ps 2509.56 width_ps 6084.1 period_ns 25.0028
+CYC 10 code 600 ptr 0 rise_ps 8970.90 fall_ps 2509.71 width_ps 6088.8 period_ns 24.9954
+CYC 11 code 1000 ptr 0 rise_ps 12958.49 fall_ps 2998.09 width_ps 2589.6 period_ns 28.9876
+CYC 12 code 1000 ptr 0 rise_ps 12958.49 fall_ps 2998.09 width_ps 2589.6 period_ns 25.0000
+CYC 13 code 1000 ptr 0 rise_ps 12958.49 fall_ps 2998.09 width_ps 2589.6 period_ns 25.0000
+CYC 14 code 1000 ptr 0 rise_ps 12958.49 fall_ps 2998.09 width_ps 2589.6 period_ns 25.0000
+CYC 15 code 1000 ptr 0 rise_ps 12958.49 fall_ps 2998.09 width_ps 2589.6 period_ns 25.0000
+LEVELS vmax 1.0031 vmin -0.0019
+EDGES rising 16 falling 16

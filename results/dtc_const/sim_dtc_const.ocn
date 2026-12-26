@@ -1,0 +1,23 @@
+;; sim_dtc_const.ocn -- complete DTC with constant code: output period must equal the 25 ns reference
+simulator( 'spectre )
+design( "DTC_lib" "tb_DTC_const" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "455n" ?errpreset "conservative" )
+temp( 27 )
+run()
+selectResult( 'tran )
+procedure( bitAt(sig tt) if( value(v(sig) tt) > 0.5 1 0))
+tprev = nil
+for( k 0 17
+  tr = 1.025n + k*25n
+  to = cross(v("/out") 0.5 k+1 "rising")
+  tf = cross(v("/out") 0.5 k+1 "falling")
+  code = 0
+  when( k > 0  for( i 0 9 code = code + bitAt(sprintf(nil "/d<%d>" i) tr - 8n) * expt(2 i)))
+  ptr = 0  for( i 0 3 ptr = ptr + bitAt(sprintf(nil "/p<%d>" i) tr + 0.5n) * expt(2 i))
+  printf("CYC %2d code=%4d ptr=%2d delay=%9.2f ps  period=%s ns  width=%7.1f ps\n" k code ptr (to - tr)*1e12
+         if( tprev sprintf(nil "%.4f" (to - tprev)*1e9) "   -   ") (tf - to)*1e12)
+  tprev = to)
+printf("SIM_DONE\n")
+exit()

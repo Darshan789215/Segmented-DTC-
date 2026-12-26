@@ -1,0 +1,32 @@
+Final DTC (extracted layout: 23986 R + 16173 C), three input codes, DEM on
+Cadence Spectre (MMSIM 12.1), gpdk090 NN, VDD 1.0 V, 27 C, 5 fF load, 40 MHz reference (25 ns, 50 % width 12.55 ns)
+Solver: errpreset=conservative, reltol=1e-3 (same as the earlier final runs; tighter settings lowered long delays by up to about 12 ps)
+Codes held 5 cycles each: 200 (coarse 3, fine 8), 600 (coarse 9, fine 24), 1000 (coarse 15, fine 40). Cycle 0 is the reset code 0.
+Delays: rise = OUT rising minus REF rising; fall = OUT falling minus REF falling; both at 0.5 V.
+expected rise = delay-core table of the extracted layout (results/layout/post_layout_core_delays.txt) + 105.67 ps full-DTC offset
+
+cycle  code  ptr   rise(ps)  expected(ps)  error(ps)  fall(ps)  width(ps)  period(ns)
+    0     0    0    2990.66       2997.86      -7.20   1736.31    11295.6           -
+    1   200    3    4987.06       4991.47      -4.41   1994.29     9557.2     26.9964
+    2   200    6    4987.03       4991.47      -4.44   1994.25     9557.2     25.0000
+    3   200    9    4986.92       4991.47      -4.55   1994.24     9557.3     24.9999
+    4   200   12    4986.90       4991.47      -4.57   1994.31     9557.4     25.0000
+    5   200    0    4987.02       4991.47      -4.45   1994.28     9557.3     25.0001
+    6   600    9    8972.75       8972.70       0.05   2509.62     6086.9     28.9857
+    7   600    3    8975.41       8972.70       2.71   2509.54     6084.1     25.0027
+    8   600   12    8972.67       8972.70      -0.03   2509.71     6087.0     24.9973
+    9   600    6    8975.48       8972.70       2.78   2509.56     6084.1     25.0028
+   10   600    0    8970.90       8972.70      -1.80   2509.71     6088.8     24.9954
+   11  1000    0   12958.49      12953.67       4.82   2998.09     2589.6     28.9876
+   12  1000    0   12958.49      12953.67       4.82   2998.09     2589.6     25.0000
+   13  1000    0   12958.49      12953.67       4.82   2998.09     2589.6     25.0000
+   14  1000    0   12958.49      12953.67       4.82   2998.09     2589.6     25.0000
+   15  1000    0   12958.49      12953.67       4.82   2998.09     2589.6     25.0000
+
+code  200: rise mean 4986.99 ps (min 4986.90, max 4987.06), expected 4991.47, mean error -4.49 ps = -0.45 LSB; fall mean 1994.27 ps; width mean 9557.3 ps; ideal added delay 2000 ps
+code  600: rise mean 8973.44 ps (min 8970.90, max 8975.48), expected 8972.70, mean error 0.74 ps = 0.07 LSB; fall mean 2509.63 ps; width mean 6086.2 ps; ideal added delay 6000 ps
+code 1000: rise mean 12958.49 ps (min 12958.49, max 12958.49), expected 12953.67, mean error 4.82 ps = 0.48 LSB; fall mean 2998.09 ps; width mean 2589.6 ps; ideal added delay 10000 ps
+
+OUT levels over the run: max 1.0031 V, min -0.0019 V; 16 rising and 16 falling crossings = one pulse per reference cycle (cycles 0 to 15).
+Code 600 varies by 4.6 ps between cycles because the rotation changes which 9 coarse cells are used (deterministic, follows the pointer).
+The first cycle after each code change shows the new code already; the output period at a change is longer by the delay step (26.996, 28.986, 28.988 ns).

@@ -1,0 +1,295 @@
+COPYRIGHT © 1992-2012  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2012  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading dcm.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.01s.
+> > > Loading oasis.cxt 
+Loading awv.cxt 
+Loading analog.cxt 
+Loading asimenv.cxt 
+Loading spectrei.cxt 
+Loading relXpert.cxt 
+spectre
+> Loading gpdk090/libInit.il ...
+	Loading gpdk090/loadCxt.ile ... done!
+	Loading context 'gpdk090' from library 'gpdk090' ... done!
+	Loading context 'pdkUtils' from library 'gpdk090' ... done!
+	Loading gpdk090/display.drf ... done!
+	Loading gpdk090/gpdk090_customFilter.il ... done!
+	Loading gpdk090/.simrc ... done!
+	Loading gpdk090/libInitCustomExit.il ... 	Loading Environment Settings ...
+*WARNING* envSetVal: Can't set the value of variable 'extractVerifySubstrate',
+	in tool[.partition] 'layout' - it has not been registered.
+	Loading Model Management File ...
+Loading hspiceD.cxt 
+Loading spectreinl.cxt 
+Loading UltraSim.cxt 
+Loading msgHandler.cxt 
+Loading AMSOSS.cxt 
+Loading AMS.cxt 
+	Loading gpdk090/gpdk090_PDKRegistrations.il ... done!
+
+  *************************************************************           
+  *              Cadence Design Systems, Inc.                 *           
+  *                                                           *           
+  *                    Generic 90nm PDK                       *           
+  *                        (gpdk090)                          *           
+  *                                                           *           
+  *************************************************************           
+	
+
+	Version : 4.6
+
+	Build date: 10-FEB-2011
+
+done!
+Loaded gpdk090/libInit.il successfully!
+(DTC_lib tb_ENC schematic)
+> (("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN"))
+> "1.0"
+> "moderate"
+> "27"
+> Loading par.cxt 
+Loading socket.cxt 
+Loading alvs.cxt 
+Delete psf data in /home/buet/simulation/tb_ENC/spectre/schematic/psf.
+Loading simui.cxt 
+Loading seCore.cxt 
+Initializing the control file using cp:
+    cp /home/buet/cadence/IC615/tools.lnx86/dfII/etc/si/control.spectre /home/buet/simulation/tb_ENC/spectre/schematic/netlist/control
+Copying Spectre source file 'spectre.inp'
+Copying Spectre command file 'spectre.sim'
+Begin Incremental Netlisting Nov 12 14:21:48 2026
+Loading adexl.cxt 
+End netlisting Nov 12 14:21:49 2026
+
+Netlisting Statistics:
+	Number of components:  190
+
+	Elapsed time:          1.0s (190.00/s)
+Errors: 0	Warnings: 0
+Loading devCheck.cxt 
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 8889
+Memory  available: 2.9921 GB  physical: 4.1159 GB
+CPU Type: AMD Ryzen 7 7730U with Radeon Graphics         
+          Processor PhysicalID CoreID Frequency
+              0         0        0     1996.2
+              1         0        1     1996.2
+
+
+Simulating `input.scs' on cadence at 2:21:49 PM, Thur Nov 12, 2026 (process id:
+        8889).
+Current working directory:
+        /home/buet/simulation/tb_ENC/spectre/schematic/netlist.
+Reading file: 
+        /home/buet/simulation/tb_ENC/spectre/schematic/netlist/input.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file: 
+        /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 273.957 ms, elapsed = 248.991 ms.
+Time accumulated: CPU = 273.957 ms, elapsed = 248.991 ms.
+Peak resident memory used = 32.3 Mbytes.
+
+
+Time for Elaboration: CPU = 101.985 ms, elapsed = 101.65 ms.
+Time accumulated: CPU = 375.942 ms, elapsed = 350.784 ms.
+Peak resident memory used = 37.5 Mbytes.
+
+
+Time for EDB Visiting: CPU = 41.993 ms, elapsed = 41.2798 ms.
+Time accumulated: CPU = 417.935 ms, elapsed = 392.264 ms.
+Peak resident memory used = 41.5 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): XE.XT.G1.MP0: `Rds' = 16.5957 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): XE.XT.G0.MP0: `Rds' = 8.21053 uOhm is less than 0.001.
+        Set to 0.
+
+
+Circuit inventory:
+              nodes 692
+            bsim3v3 1576  
+            vsource 14    
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): XE.XT.G1.MP0: `Rds' = 16.5957 uOhm is less than 0.001.
+        Set to 0.
+    WARNING (CMI-2477): XE.XT.G0.MP0: `Rds' = 8.21053 uOhm is less than 0.001.
+        Set to 0.
+
+
+Time for parsing: CPU = 29.996 ms, elapsed = 31.2099 ms.
+Time accumulated: CPU = 447.931 ms, elapsed = 423.694 ms.
+Peak resident memory used = 44.2 Mbytes.
+
+Entering remote command mode using MPSC service (spectre, ipi, v0.0,
+        spectre0_8755_1, ).
+Spectre Control Language log file is `input.scllog'.
+simulate...
+
+**************************************************
+Transient Analysis `tran': time = (0 s -> 1.51 us)
+**************************************************
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 1.51 us
+    step = 1.51 ns
+    maxstep = 30.2 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+    tran: time = 37.79 ns     (2.5 %), step = 43.76 ps     (2.9 m%)
+    tran: time = 113.3 ns     (7.5 %), step = 57.34 ps     (3.8 m%)
+    tran: time = 189.1 ns    (12.5 %), step = 335.4 ps    (22.2 m%)
+    tran: time = 264.6 ns    (17.5 %), step = 466.5 ps    (30.9 m%)
+    tran: time = 340.1 ns    (22.5 %), step = 621.8 ps    (41.2 m%)
+    tran: time = 415.7 ns    (27.5 %), step = 769.8 ps      (51 m%)
+    tran: time = 491.4 ns    (32.5 %), step = 950.7 ps      (63 m%)
+    tran: time = 556.3 ns    (36.8 %), step = 1.699 ns     (113 m%)
+    tran: time = 567.4 ns    (37.6 %), step = 1.273 ns    (84.3 m%)
+    tran: time = 638.3 ns    (42.3 %), step = 73.17 ps    (4.85 m%)
+    tran: time = 642 ns      (42.5 %), step = 1.146 ns    (75.9 m%)
+    tran: time = 712.5 ns    (47.2 %), step = 6.659 ps     (441 u%)
+    tran: time = 717.7 ns    (47.5 %), step = 1.354 ns    (89.7 m%)
+    tran: time = 793.8 ns    (52.6 %), step = 2.833 ns     (188 m%)
+    tran: time = 870.2 ns    (57.6 %), step = 2.112 ns     (140 m%)
+    tran: time = 943.8 ns    (62.5 %), step = 2.833 ns     (188 m%)
+    tran: time = 1.021 us    (67.6 %), step = 2.356 ns     (156 m%)
+    tran: time = 1.097 us    (72.6 %), step = 3.121 ns     (207 m%)
+    tran: time = 1.172 us    (77.6 %), step = 2.701 ns     (179 m%)
+    tran: time = 1.248 us    (82.6 %), step = 2.811 ns     (186 m%)
+    tran: time = 1.323 us    (87.6 %), step = 2.08 ns      (138 m%)
+    tran: time = 1.398 us    (92.6 %), step = 2.028 ns     (134 m%)
+    tran: time = 1.473 us    (97.5 %), step = 2.008 ns     (133 m%)
+Number of accepted tran steps =             17739
+
+Notice from spectre during transient analysis `tran'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 128.979 ms, elapsed = 129.057 ms.
+Intrinsic tran analysis time:    CPU = 157.123 s, elapsed = 157.162 s.
+Total time required for tran analysis `tran': CPU = 157.27 s (2m  37.3s),
+        elapsed = 157.309 s (2m  37.3s).
+Time accumulated: CPU = 157.739 s (2m  37.7s), elapsed = 158.784 s (2m 
+        38.8s).
+Peak resident memory used = 51.5 Mbytes.
+
+finalTimeOP: writing operating point information to rawfile.
+modelParameter: writing model parameter values to rawfile.
+element: writing instance parameter values to rawfile.
+outputParameter: writing output parameter values to rawfile.
+designParamVals: writing netlist parameters to rawfile.
+primitives: writing primitives to rawfile.
+subckts: writing subcircuits to rawfile.
+INFO (ADE-3071): Simulation completed successfully.
+reading simulation data...
+Loading viva.cxt 
+      ...successful.
+"/home/buet/simulation/tb_ENC/spectre/schematic"
+> stdobj@0x19f89cd8
+> > 0
+> bitAt
+> busAt
+> nCross
+> > 60
+> array@0x1a55a068
+> t
+> t
+> 0
+> t
+> > > > 0
+> t
+> > ENC cycles=60 (dem_on=40 dem_off=20) sel_err=0 fine_err=0 ptr_err=0 weak_levels=0
+t
+> GLITCHCHK lines_with_extra_crossings=0 total_intended_transitions=411
+t
+> CODES_SEEN 0:2 1:0 2:4 3:5 4:4 5:3 6:3 7:4 8:2 9:4 10:4 11:3 12:2 13:3 14:9 15:8
+t
+> USE_DEM_ON  24 24 24 24 24 24 24 24 24 24 24 24 24 24 24
+t
+> USE_DEM_OFF 19 19 18 16 14 14 13 11 11 10 8 7 7 5 2
+t
+> 6.2525e-08
+> DELAY clk->SEL (first change after 3rd edge, sel<0>) = 75068.3 ps
+t
+> POWER avg supply = 39.69 uW (40 MHz update, unloaded outputs)
+t
+> SIM_DONE
+t
+> 

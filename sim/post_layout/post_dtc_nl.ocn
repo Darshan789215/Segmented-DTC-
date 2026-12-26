@@ -1,0 +1,17 @@
+;; sim_dtc.ocn -- complete DTC, 40 reference cycles, measured delay vs the bank table (NN, 1.0 V, 27 C)
+simulator( 'spectre )
+design( "DTC_lib" "tb_DTC" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "1005n" ?errpreset "conservative" )
+temp( 27 )
+;; save only the signals that are checked or plotted (the VM disk is almost full)
+save( 'v "/ref" "/out" "/rn" "/dem" "/d<9>" "/d<8>" "/d<7>" "/d<6>" "/d<5>" "/d<4>" "/d<3>" "/d<2>"
+      "/d<1>" "/d<0>" "/p<3>" "/p<2>" "/p<1>" "/p<0>" )
+save( 'i "/V0/PLUS" )
+saveOption( 'save "selected" )
+;; delay table from the bank characterisation (results/bank/simulated_delays.txt), in ps
+tc = list(1544.350 2187.902 2827.662 3467.458 4107.262 4747.061 5386.827 6026.617 6666.386 7306.164 7945.961 8585.724 9225.528 9865.285 10505.108 11144.902)
+envOption( 'switchViewList '("av_extracted" "spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") )
+printf("NL %L\n" errset(createNetlist(?recreateAll t ?display nil)))
+exit()

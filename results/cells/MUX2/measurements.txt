@@ -1,0 +1,3 @@
+Conditions: gpdk090 NN, VDD 1.0 V, 27 C, 2 fF load, tb_cells transient 20 ns
+DELAY MUX2  D0->Y rise=40.5 fall=42.5 ps  S->Y=620.5 ps
+Function check: 38 samples, 0 errors. S->Y figure is NOT valid (D0=D1 when S switched)

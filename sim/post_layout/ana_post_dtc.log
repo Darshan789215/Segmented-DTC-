@@ -1,0 +1,190 @@
+COPYRIGHT © 1992-2012  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2012  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading dcm.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.01s.
+> > > Loading oasis.cxt 
+Loading awv.cxt 
+Loading analog.cxt 
+Loading asimenv.cxt 
+Loading spectrei.cxt 
+Loading relXpert.cxt 
+Loading viva.cxt 
+"/home/buet/simulation/tb_DTC/spectre/schematic"
+> stdobj@0x17309048
+> > (2892.192 3532.04 4168.917 4805.832 5442.782
+    6079.711 6716.632 7353.532 7990.492 8627.394
+    9264.3 9901.233 10538.2 11175.08 11811.98
+    12448.92
+)
+> (2892.192 2902.196 2912.196 2922.201 2932.195
+    2942.193 2952.188 2962.187 2972.164 2982.157
+    2992.147 3002.137 3012.122 3022.109 3032.094
+    3042.079 3052.029 3062.012 3071.992 3081.972
+    3091.947 3101.914 3111.89 3121.866 3131.826
+    3141.793 3151.764 3161.735 3171.703 3181.66
+    3191.633 3201.601 3211.591 3221.568 3231.523
+    3241.486 3251.447 3261.413 3271.372 3281.312
+    3291.27 3301.229 3311.174 3321.128 3331.076
+    3341.036 3350.974 3360.929 3370.832 3380.78
+    3390.734 3400.673 3410.61 3420.551 3430.496
+    3440.435 3450.359 3460.3 3470.236 3480.174
+    3490.105 3500.051 3509.976 3519.908
+)
+> bitAt
+> busAt
+> nCross
+> 40
+> nil
+> t
+> ((0 0 0 0 1
+	0 2892.192 2990.662
+    ) 
+    (1 1023 15 63 1
+	0 13076.64 13186.33
+    ) 
+    (2 958 14 62 1
+	14 12429.77 12539.01
+    ) 
+    (3 893 13 61 1
+	12 11782.94 11894.4
+    ) 
+    (4 696 10 56 1
+	7 9822.467 9932.221
+    )
+    (5 243 3 51 1
+	10 5314.313 5417.702
+    ) 
+    (6 290 4 34 1
+	14 5782.113 5884.956
+    ) 
+    (7 453 7 5 1
+	6 7403.533 7509.178
+    ) 
+    (8 900 14 4 1
+	5 11851.99 11961.5
+    ) 
+    (9 591 9 15 1
+	14 8777.281 8881.014
+    )
+    (10 650 10 10 1
+	9 9364.255 9471.406
+    ) 
+    (11 985 15 25 1
+	9 12698.52 12806.62
+    ) 
+    (12 280 4 24 1
+	13 5682.416 5784.852
+    ) 
+    (13 503 7 55 1
+	5 7901.775 8009.245
+    ) 
+    (14 182 2 54 1
+	7 4707.221 4809.775
+    )
+    (15 629 9 53 1
+	1 9155.753 9263.711
+    ) 
+    (16 928 14 32 1
+	0 12131.38 12239.21
+    ) 
+    (17 1003 15 43 1
+	0 12877.86 12986.91
+    ) 
+    (18 810 12 42 1
+	12 10957.18 11063.74
+    ) 
+    (19 205 3 13 1
+	0 4935.749 5037.129
+    )
+    (20 140 2 12 1
+	2 4288.847 4389.596
+    ) 
+    (21 343 5 23 0
+	7 6309.385 6412.455
+    ) 
+    (22 914 14 18 0
+	6 11991.78 12099.41
+    ) 
+    (23 977 15 17 0
+	6 12618.74 12726.69
+    ) 
+    (24 528 8 16 0
+	14 8150.329 8254.13
+    )
+    (25 767 11 63 0
+	10 10528.95 10636.06
+    ) 
+    (26 430 6 46 0
+	1 7175.414 7279.832
+    ) 
+    (27 365 5 45 0
+	6 6528.555 6632.209
+    ) 
+    (28 424 6 40 0
+	12 7115.71 7219.786
+    ) 
+    (29 739 11 35 0
+	8 10250.53 10356.47
+    )
+    (30 546 8 34 0
+	1 8329.823 8434.394
+    ) 
+    (31 981 15 21 0
+	1 12658.64 12766.7
+    ) 
+    (32 916 14 20 0
+	0 12011.74 12118.85
+    ) 
+    (33 351 5 31 0
+	5 6389.12 6492.23
+    ) 
+    (34 154 2 26 0
+	7 4428.489 4529.853
+    )
+    (35 217 3 25 0
+	10 5055.433 5157.595
+    ) 
+    (36 776 12 8 0
+	7 10618.17 10723.89
+    ) 
+    (37 999 15 39 0
+	7 12838.04 12946.96
+    ) 
+    (38 934 14 38 0
+	6 12191.16 12299.34
+    ) 
+    (39 613 9 37 0
+	0 8996.615 9101.455
+    )
+)
+> > > 105.6662
+> 0.0
+> CYC  0 code=   0 coarse= 0 fine= 0 dem=1 ptr= 0 table=  2892.19 measured=  2990.66 err= -7.20 ps CYC  1 code=1023 coarse=15 fine=63 dem=1 ptr= 0 table= 13076.64 measured= 13186.33 err=  4.02 ps CYC  2 code= 958 coarse=14 fine=62 dem=1 ptr=14 table= 12429.77 measured= 12539.01 err=  3.58 ps CYC  3 code= 893 coarse=13 fine=61 dem=1 ptr=12 table= 11782.94 measured= 11894.40 err=  5.79 ps CYC  4 code= 696 coarse=10 fine=56 dem=1 ptr= 7 table=  9822.47 measured=  9932.22 err=  4.09 ps CYC  5 code= 243 coarse= 3 fine=51 dem=1 ptr=10 table=  5314.31 measured=  5417.70 err= -2.28 ps CYC  6 code= 290 coarse= 4 fine=34 dem=1 ptr=14 table=  5782.11 measured=  5884.96 err= -2.82 ps CYC  7 code= 453 coarse= 7 fine= 5 dem=1 ptr= 6 table=  7403.53 measured=  7509.18 err= -0.02 ps CYC  8 code= 900 coarse=14 fine= 4 dem=1 ptr= 5 table= 11851.99 measured= 11961.50 err=  3.85 ps CYC  9 code= 591 coarse= 9 fine=15 dem=1 ptr=14 table=  8777.28 measured=  8881.01 err= -1.93 ps CYC 10 code= 650 coarse=10 fine=10 dem=1 ptr= 9 table=  9364.26 measured=  9471.41 err=  1.48 ps CYC 11 code= 985 coarse=15 fine=25 dem=1 ptr= 9 table= 12698.52 measured= 12806.62 err=  2.43 ps CYC 12 code= 280 coarse= 4 fine=24 dem=1 ptr=13 table=  5682.42 measured=  5784.85 err= -3.23 ps CYC 13 code= 503 coarse= 7 fine=55 dem=1 ptr= 5 table=  7901.78 measured=  8009.24 err=  1.80 ps CYC 14 code= 182 coarse= 2 fine=54 dem=1 ptr= 7 table=  4707.22 measured=  4809.77 err= -3.11 ps CYC 15 code= 629 coarse= 9 fine=53 dem=1 ptr= 1 table=  9155.75 measured=  9263.71 err=  2.29 ps CYC 16 code= 928 coarse=14 fine=32 dem=1 ptr= 0 table= 12131.38 measured= 12239.21 err=  2.16 ps CYC 17 code=1003 coarse=15 fine=43 dem=1 ptr= 0 table= 12877.86 measured= 12986.91 err=  3.39 ps CYC 18 code= 810 coarse=12 fine=42 dem=1 ptr=12 table= 10957.18 measured= 11063.74 err=  0.89 ps CYC 19 code= 205 coarse= 3 fine=13 dem=1 ptr= 0 table=  4935.75 measured=  5037.13 err= -4.29 ps CYC 20 code= 140 coarse= 2 fine=12 dem=1 ptr= 2 table=  4288.85 measured=  4389.60 err= -4.92 ps CYC 21 code= 343 coarse= 5 fine=23 dem=0 ptr= 7 table=  6309.39 measured=  6412.45 err= -2.60 ps CYC 22 code= 914 coarse=14 fine=18 dem=0 ptr= 6 table= 11991.78 measured= 12099.41 err=  1.96 ps CYC 23 code= 977 coarse=15 fine=17 dem=0 ptr= 6 table= 12618.74 measured= 12726.69 err=  2.28 ps CYC 24 code= 528 coarse= 8 fine=16 dem=0 ptr=14 table=  8150.33 measured=  8254.13 err= -1.86 ps CYC 25 code= 767 coarse=11 fine=63 dem=0 ptr=10 table= 10528.95 measured= 10636.06 err=  1.44 ps CYC 26 code= 430 coarse= 6 fine=46 dem=0 ptr= 1 table=  7175.41 measured=  7279.83 err= -1.25 ps CYC 27 code= 365 coarse= 5 fine=45 dem=0 ptr= 6 table=  6528.55 measured=  6632.21 err= -2.01 ps CYC 28 code= 424 coarse= 6 fine=40 dem=0 ptr=12 table=  7115.71 measured=  7219.79 err= -1.59 ps CYC 29 code= 739 coarse=11 fine=35 dem=0 ptr= 8 table= 10250.53 measured= 10356.47 err=  0.27 ps CYC 30 code= 546 coarse= 8 fine=34 dem=0 ptr= 1 table=  8329.82 measured=  8434.39 err= -1.10 ps CYC 31 code= 981 coarse=15 fine=21 dem=0 ptr= 1 table= 12658.64 measured= 12766.70 err=  2.39 ps CYC 32 code= 916 coarse=14 fine=20 dem=0 ptr= 0 table= 12011.74 measured= 12118.85 err=  1.44 ps CYC 33 code= 351 coarse= 5 fine=31 dem=0 ptr= 5 table=  6389.12 measured=  6492.23 err= -2.56 ps CYC 34 code= 154 coarse= 2 fine=26 dem=0 ptr= 7 table=  4428.49 measured=  4529.85 err= -4.30 ps CYC 35 code= 217 coarse= 3 fine=25 dem=0 ptr=10 table=  5055.43 measured=  5157.59 err= -3.50 ps CYC 36 code= 776 coarse=12 fine= 8 dem=0 ptr= 7 table= 10618.17 measured= 10723.89 err=  0.05 ps CYC 37 code= 999 coarse=15 fine=39 dem=0 ptr= 7 table= 12838.04 measured= 12946.96 err=  3.25 ps CYC 38 code= 934 coarse=14 fine=38 dem=0 ptr= 6 table= 12191.16 measured= 12299.34 err=  2.51 ps CYC 39 code= 613 coarse= 9 fine=37 dem=0 ptr= 0 table=  8996.62 measured=  9101.46 err= -0.83 ps t
+> DTCOFF fixed offset difference to bank table = 105.67 ps t
+> DTC cycles=40 out_rising_edges=40 out_falling_edges=40 t
+> DTCERR max_abs_err (offset removed) dem_on=7.20 ps dem_off=4.30 ps t
+> DTCFALL max falling-edge delay=3004.9 ps  min output pulse width=2368.5 ps t
+> POWER avg supply = 183.65 uW t
+> SIM_DONE t
+> 

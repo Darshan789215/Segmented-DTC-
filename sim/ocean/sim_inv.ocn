@@ -1,0 +1,17 @@
+;; sim_inv.ocn -- transient of tb_INV, NN corner, measures INV delay and power
+simulator( 'spectre )
+design( "DTC_lib" "tb_INV" "schematic" )
+modelFile( '("/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" "NN") )
+desVar( "VDD" 1.0 )
+analysis( 'tran ?stop "9n" ?errpreset "conservative" )
+temp( 27 )
+run()
+selectResult( 'tran )
+tphl = delay(?wf1 v("/n1") ?value1 0.5 ?edge1 "rising"  ?nth1 1
+             ?wf2 v("/out") ?value2 0.5 ?edge2 "falling" ?nth2 1)
+tplh = delay(?wf1 v("/n1") ?value1 0.5 ?edge1 "falling" ?nth1 1
+             ?wf2 v("/out") ?value2 0.5 ?edge2 "rising"  ?nth2 1)
+pavg = -1.0 * average(clip(i("/V0/PLUS") 1n 9n)) * 1.0
+printf("RESULT tpHL_ps=%.2f tpLH_ps=%.2f tp_avg_ps=%.2f Pavg_uW=%.3f\n"
+       tphl*1e12 tplh*1e12 (tphl+tplh)*0.5e12 pavg*1e6)
+exit()

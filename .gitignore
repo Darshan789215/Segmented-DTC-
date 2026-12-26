@@ -1,0 +1,17 @@
+# Cadence / Spectre run artifacts
+*.raw/
+psf*/
+*.log.bak
+*.cdslck
+*.cdslck.*
+.cadence/
+libManager.log*
+CDS.log*
+panic.log
+*.ckpt
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store
+Thumbs.db

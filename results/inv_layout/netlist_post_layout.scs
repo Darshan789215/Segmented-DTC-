@@ -1,0 +1,67 @@
+// Generated for: spectre
+// Generated on: Nov 14 02:05:41 2026
+// Design library name: DTC_lib
+// Design cell name: tb_INV
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters VDD=1.0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+
+// Library name: DTC_lib
+// Cell name: INV
+// View name: av_extracted
+subckt INV_av_extracted IN OUT VDD VSS
+    c1 (VDD VSS) capacitor c=8.43e-17
+    c2 (IN VSS) capacitor c=8.788e-17
+    c3 (OUT VSS) capacitor c=5.986e-17
+    c4 (\2\:IN VSS) capacitor c=6.92e-17
+    c5 (\4\:IN VSS) capacitor c=6.082e-17
+    c6 (\1\:VDD VSS) capacitor c=3.824e-17
+    c7 (\1\:OUT VSS) capacitor c=4.158e-17
+    c8 (\3\:OUT VSS) capacitor c=5.591e-17
+    c9 (\3\:IN VSS) capacitor c=4.155e-17
+    c10 (\4\:VDD VSS) capacitor c=5.221e-17
+    ri3 (OUT \1\:OUT) resistor r=0.4 c=0
+    ri4 (\1\:OUT \2\:OUT) resistor r=15 c=0
+    ri5 (OUT \3\:OUT) resistor r=0.48 c=0
+    ri6 (\3\:OUT \4\:OUT) resistor r=15 c=0
+    ri9 (VDD \4\:VDD) resistor r=0.5501 c=0
+    ri11 (\1\:VDD VDD) resistor r=15 c=0
+    ri12 (\3\:VDD \4\:VDD) resistor r=15 c=0
+    ri15 (VSS \4\:VSS) resistor r=0.4701 c=0
+    ri17 (\1\:VSS VSS) resistor r=15 c=0
+    ri18 (\3\:VSS \4\:VSS) resistor r=15 c=0
+    rj1 (\2\:IN \3\:IN) resistor r=47.5066 c=0
+    rj2 (\3\:IN IN) resistor r=25.7596 c=0
+    rj3 (\3\:IN \4\:IN) resistor r=47.5066 c=0
+    MP0 (\4\:OUT \2\:IN \3\:VDD \1\:VDD) gpdk090_pmos1v w=4.8e-07 l=1e-07 \
+        as=0.1344p ad=0.1344p ps=1.52u pd=1.52u m=(1)*(1) simM=(1)*(1)
+    MN0 (\2\:OUT \4\:IN \3\:VSS \1\:VSS) gpdk090_nmos1v w=2.4e-07 l=1e-07 \
+        as=0.0672p ad=0.0672p ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+ends INV_av_extracted
+// End of subcircuit definition.
+
+// Library name: DTC_lib
+// Cell name: tb_INV
+// View name: schematic
+V0 (vdd 0) vsource dc=VDD type=dc
+V1 (in 0) vsource type=pulse val0=0 val1=VDD period=4n delay=1n rise=20p \
+        fall=20p width=2n
+I1 (n1 out vdd 0) INV_av_extracted
+I0 (in n1 vdd 0) INV_av_extracted
+C0 (out 0) capacitor c=2f
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=9n errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub

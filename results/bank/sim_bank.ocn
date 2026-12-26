@@ -1,0 +1,8 @@
+;; sim_bank.ocn -- delay of every coarse setting and every fine code (NN, 1.0 V, 27 C)
+load("/home/buet/cds_work/claude/sim_bank_lib.ocn")
+for( n 0 15  printf("COARSE %d %.3f\n" n meas(n 0)))
+for( f 0 63  printf("FINE %d %.3f\n" f meas(0 f)))
+foreach( p list(list(15 63) list(7 32) list(8 31) list(3 45) list(12 10))
+  printf("CROSS %d %d %.3f\n" car(p) cadr(p) meas(car(p) cadr(p))))
+printf("SIM_DONE\n")
+exit()
